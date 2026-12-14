@@ -26,7 +26,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>かんたんゲームブック作成ツール ゼロtoナイン for モバイル | EASY GAMEBOOK MAKER 0 ≫ 9 for mobile</title>
+<title>0to9 mobile - ゲームブック制作ツール入門編</title>
 <style>
   :root {
     --bg: #f4f4f6;
@@ -295,8 +295,8 @@ You are free to publish, distribute, and sell gamebook works created or edited w
     justify-content: center;
     align-items: center;
     text-align: center;
-    gap: 20px;
-    padding: 24px 8px;
+    gap: 18px;
+    padding: 20px 8px;
   }
 
   .start-title {
@@ -315,13 +315,13 @@ You are free to publish, distribute, and sell gamebook works created or edited w
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-top: 8px;
+    gap: 12px;
+    margin-top: 6px;
   }
 
   .big-choice-btn {
     width: 100%;
-    padding: 18px 20px;
+    padding: 17px 20px;
     border-radius: 22px;
     border: 2px solid var(--border);
     background: var(--surface);
@@ -348,6 +348,29 @@ You are free to publish, distribute, and sell gamebook works created or edited w
     font-size: 0.76rem;
     font-weight: 400;
     opacity: 0.88;
+  }
+
+  .demo-launch-btn {
+    margin-top: 2px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1.5px dashed var(--accent);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.15s ease;
+  }
+
+  .demo-launch-btn:active {
+    transform: scale(0.96);
   }
 
   .sample-picker {
@@ -726,31 +749,6 @@ You are free to publish, distribute, and sell gamebook works created or edited w
   .dot-swatch.red { background: #e03131; }
   .dot-swatch.blue { background: #1971c2; }
 
-  .textarea-wrap {
-    position: relative;
-    width: 100%;
-  }
-
-  .voice-wave {
-    position: absolute;
-    inset: 0;
-    border-radius: 18px;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(circle at 88% 85%, var(--accent) 0%, transparent 65%);
-    transition: opacity 0.25s ease;
-  }
-
-  .textarea-wrap.recording .voice-wave {
-    opacity: 0.22;
-    animation: wavePulse 1s ease-in-out infinite;
-  }
-
-  @keyframes wavePulse {
-    0%, 100% { transform: scale(0.98); }
-    50% { transform: scale(1.02); }
-  }
-
   textarea.card-input {
     width: 100%;
     min-height: 118px;
@@ -761,48 +759,13 @@ You are free to publish, distribute, and sell gamebook works created or edited w
     font-family: inherit;
     font-size: 0.95rem;
     line-height: 1.6;
-    padding: 14px 46px 14px 14px;
+    padding: 14px;
     resize: none;
-    position: relative;
-    z-index: 2;
   }
 
   textarea.card-input:focus {
     outline: none;
     border-color: var(--accent);
-  }
-
-  .mic-btn {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    z-index: 3;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface-sub);
-    color: var(--text-muted);
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
-    user-select: none;
-  }
-
-  .mic-btn.recording {
-    transform: scale(1.22);
-    background: var(--accent);
-    color: var(--accent-text);
-    border-color: var(--accent);
-  }
-
-  .voice-hint {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    min-height: 0.8em;
   }
 
   .choices-section {
@@ -933,7 +896,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
   .play-box {
     width: 100%;
     max-width: 440px;
-    max-height: 88vh;
+    max-height: 90vh;
     background: var(--surface);
     color: var(--text);
     border: 2px solid transparent;
@@ -941,14 +904,13 @@ You are free to publish, distribute, and sell gamebook works created or edited w
     padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.3);
     overflow: hidden;
     position: relative;
     transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
   }
 
-  /* テストプレイ画面の BAD END 演出 */
   .play-box.is-bad {
     background: #171215;
     color: #e4dbe1;
@@ -987,7 +949,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
   .play-stage-anim {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     z-index: 2;
     overflow-y: auto;
   }
@@ -1022,7 +984,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
   .play-story-text {
     font-size: 0.96rem;
     line-height: 1.75;
-    min-height: 100px;
+    min-height: 92px;
     padding: 12px 14px;
     border-radius: 18px;
     background: var(--surface-sub);
@@ -1099,7 +1061,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
 
   .play-footer {
     border-top: 1px solid var(--border);
-    padding-top: 12px;
+    padding-top: 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -1108,6 +1070,34 @@ You are free to publish, distribute, and sell gamebook works created or edited w
 
   .play-box.is-bad .play-footer {
     border-top-color: rgba(139, 38, 53, 0.55);
+  }
+
+  .meta-inputs {
+    display: flex;
+    gap: 6px;
+  }
+
+  .meta-input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.78rem;
+  }
+
+  .play-box.is-bad .meta-input {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(139, 38, 53, 0.6);
+    color: #f3eaef;
+  }
+
+  .meta-input:focus {
+    outline: none;
+    border-color: var(--accent);
   }
 
   .sub-bar {
@@ -1138,6 +1128,146 @@ You are free to publish, distribute, and sell gamebook works created or edited w
     font-size: 0.68rem;
     color: var(--text-muted);
   }
+
+  /* ===== デモモード（自動操作ガイド）用オーバーレイ ===== */
+  #demo-banner {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 456px;
+    background: rgba(24, 24, 29, 0.92);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding: 6px 10px 6px 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 120;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+  }
+
+  #demo-banner.active {
+    display: flex;
+  }
+
+  .demo-rec-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff4d4f;
+    box-shadow: 0 0 8px #ff4d4f;
+    animation: recBlink 1s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes recBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+
+  .demo-step-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .demo-stop-btn {
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  #demo-caption {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 28px);
+    max-width: 452px;
+    background: rgba(24, 24, 29, 0.94);
+    color: #ffffff;
+    border: 2px solid #ffd43b;
+    border-radius: 20px;
+    padding: 12px 15px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    z-index: 125;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  #demo-caption.active {
+    display: flex;
+  }
+
+  #demo-cursor {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 38px;
+    height: 38px;
+    margin-left: -12px;
+    margin-top: -6px;
+    font-size: 1.75rem;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 130;
+    display: none;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1), left 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s ease;
+  }
+
+  #demo-cursor.active {
+    display: block;
+  }
+
+  #demo-cursor.tapping {
+    transform: scale(0.78) rotate(-8deg);
+  }
+
+  .demo-ripple {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    margin-top: -18px;
+    border-radius: 50%;
+    border: 3px solid #ffd43b;
+    background: rgba(255, 212, 59, 0.25);
+    pointer-events: none;
+    z-index: 128;
+    animation: demoTapRipple 0.55s ease-out forwards;
+  }
+
+  @keyframes demoTapRipple {
+    0% { transform: scale(0.4); opacity: 1; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
+
+  .demo-highlight {
+    outline: 3px solid #ffd43b !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgba(255, 212, 59, 0.28) !important;
+  }
 </style>
 </head>
 <body>
@@ -1160,7 +1290,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
 <main>
   <section id="start-screen">
     <div class="start-title" data-i18n="startTitle">スマホでかんたん<br>ゲームブック制作</div>
-    <div class="start-sub" data-i18n="startSub">000から999へつなぐ入門編。<br>音声入力やサンプル改造ですぐに遊べるよ！</div>
+    <div class="start-sub" data-i18n="startSub">000から999へつなぐ入門編。<br>サンプル改造やテキスト入力ですぐに遊べるよ！</div>
 
     <div class="start-choices">
       <button class="big-choice-btn primary" id="btn-from-zero">
@@ -1196,6 +1326,10 @@ You are free to publish, distribute, and sell gamebook works created or edited w
         </div>
         <button class="tool-btn" id="btn-shuffle-sample" style="align-self:center;" data-i18n="shuffleBtn">🎲 サンプル文をシャッフル！</button>
       </div>
+
+      <button type="button" class="demo-launch-btn" id="btn-start-demo" data-i18n="demoBtn">
+        🎬 デモを見る（自動操作ガイド）
+      </button>
     </div>
   </section>
 
@@ -1206,12 +1340,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
           <span class="card-num">000 START</span>
           <span style="font-size:0.72rem;color:var(--text-muted);" data-i18n="firstHint">まずは一言入れてみよう</span>
         </div>
-        <div class="textarea-wrap" id="fuwan-wrap">
-          <div class="voice-wave"></div>
-          <textarea class="card-input" id="fuwan-text" data-i18n-ph="textPlaceholder" placeholder="本文を入力してね…（右下のマイクでもOK）"></textarea>
-          <button type="button" class="mic-btn" id="fuwan-mic" title="Voice">🎤</button>
-        </div>
-        <div class="voice-hint" id="fuwan-voice-hint"></div>
+        <textarea class="card-input" id="fuwan-text" data-i18n-ph="textPlaceholder" placeholder="本文を入力してね…"></textarea>
         <button class="pill-action primary" id="btn-fuwan-to-999" style="width:100%;margin-top:10px;padding:13px;" data-i18n="go999First">999（END）へつなぐ →</button>
       </div>
     </div>
@@ -1248,11 +1377,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       <button class="tool-btn" id="btn-close-editor">✕</button>
     </div>
 
-    <div class="textarea-wrap" id="edit-wrap">
-      <div class="voice-wave"></div>
-      <textarea class="card-input" id="edit-text" data-i18n-ph="textPlaceholder" placeholder="本文を入力してね…"></textarea>
-      <button type="button" class="mic-btn" id="edit-mic">🎤</button>
-    </div>
+    <textarea class="card-input" id="edit-text" data-i18n-ph="textPlaceholder" placeholder="本文を入力してね…"></textarea>
 
     <div class="deco-bar" id="deco-bar">
       <div class="deco-group">
@@ -1265,8 +1390,6 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       </div>
       <button type="button" class="deco-chip eraser-chip" id="btn-clear-deco" aria-label="Clear tags" title="Clear tags">🧹</button>
     </div>
-
-    <div class="voice-hint" id="edit-voice-hint"></div>
 
     <div class="choices-section" id="choices-section">
       <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);" data-i18n="branchLabel">どこへ進む？（リンク先）</div>
@@ -1302,6 +1425,10 @@ You are free to publish, distribute, and sell gamebook works created or edited w
     </div>
 
     <div class="play-footer">
+      <div class="meta-inputs">
+        <input type="text" class="meta-input" id="export-title-input" data-i18n-ph="workTitlePh" placeholder="作品タイトル（任意）">
+        <input type="text" class="meta-input" id="export-author-input" data-i18n-ph="authorNamePh" placeholder="著者名（任意）">
+      </div>
       <button class="pill-action primary" id="btn-download-html" data-i18n="dlHtml">⬇ html形式でダウンロード</button>
       <div style="font-size:0.68rem;color:var(--text-muted);text-align:center;" data-i18n="dlNote">
         気に入ったらスマホに保存して、自分の作品として無料頒布できるよ！
@@ -1309,6 +1436,18 @@ You are free to publish, distribute, and sell gamebook works created or edited w
     </div>
   </div>
 </div>
+
+<!-- デモモード用UI -->
+<div id="demo-banner">
+  <span class="demo-rec-dot"></span>
+  <span class="demo-step-label" id="demo-step-label">DEMO MODE</span>
+  <button type="button" class="demo-stop-btn" id="btn-stop-demo" data-i18n="stopDemoBtn">⏹ デモ終了</button>
+</div>
+<div id="demo-caption">
+  <span style="font-size:1.35rem;flex-shrink:0;">🤖</span>
+  <span id="demo-caption-text"></span>
+</div>
+<div id="demo-cursor">👆</div>
 
 <footer class="app-footer">© 2026 みぽん(OMIGRU-CIE) / Melting GaaMee</footer>
 
@@ -1331,11 +1470,13 @@ You are free to publish, distribute, and sell gamebook works created or edited w
   const I18N = {
     ja: {
       startTitle: 'スマホでかんたん<br>ゲームブック制作',
-      startSub: '000から999へつなぐ入門編。<br>音声入力やサンプル改造ですぐに遊べるよ！',
+      startSub: '000から999へつなぐ入門編。<br>サンプル改造やテキスト入力ですぐに遊べるよ！',
       fromZero: '一から作りたい',
       fromZeroSub: '000のカードから自分の言葉でスタート',
       fromSample: 'サンプルを改造したい',
       fromSampleSub: 'できている物語をいじって遊ぼう',
+      demoBtn: '🎬 デモを見る（自動操作ガイド）',
+      stopDemoBtn: '⏹ デモ終了',
       pickSampleLen: 'ジャンルとパラグラフ数を選んでね',
       gAll: 'おまかせ',
       gDagashi: '駄菓子屋',
@@ -1352,7 +1493,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       shuffleBtn: '🎲 サンプル文をシャッフル！',
       boardShuffle: '🎲 サンプル文をシャッフル',
       firstHint: 'まずは一言入れてみよう',
-      textPlaceholder: '本文を入力してね…（右下のマイクでもOK）',
+      textPlaceholder: '本文を入力してね…',
       go999First: '999（END）へつなぐ →',
       addCard: '+ カード（パラグラフ）を増やす',
       backStart: '← 最初に戻る',
@@ -1363,6 +1504,8 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       addBranch: '+ 分岐を増やす',
       doneBtn: '決定して盤面へ',
       playTitle: 'テストプレイ',
+      workTitlePh: '作品タイトル（任意）',
+      authorNamePh: '著者名（任意）',
       dlHtml: '⬇ html形式でダウンロード',
       dlNote: '気に入ったらスマホに保存して、自分の作品として無料頒布できるよ！',
       playBtn999: 'このシナリオで遊んでみる？',
@@ -1373,10 +1516,8 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       langToggle: 'EN',
       fontGothic: 'ゴシック',
       fontMincho: '明朝',
-      voiceListening: '聴いてるよ…話し終わったらもう一度タップ！',
-      voiceUnsupported: 'このブラウザでは音声入力が使えないみたい。文字入力でそのまま使えるよ！',
       roboOk: 'バッチリ全部繋がったよ！さっそく遊んでみよう！',
-      roboEmpty: (id) => `『${id}』の本文が空っぽだよ！声か文字でちょっと入れてみてね`,
+      roboEmpty: (id) => `『${id}』の本文が空っぽだよ！ちょっと文字を入れてみてね`,
       roboNoTarget: (id) => `『${id}』の行き先がまだ空っぽだよ！どこへ進むか選んでね`,
       roboOrphan: (id) => `『${id}』がまだどこからも繋がってないよ！他のカードから繋げてあげよう`,
       roboNo999: 'まだ『999』まで道が繋がってないみたい！ゴールへ繋げてみよう',
@@ -1386,11 +1527,13 @@ You are free to publish, distribute, and sell gamebook works created or edited w
     },
     en: {
       startTitle: 'Easy Mobile<br>Gamebook Maker',
-      startSub: 'Beginner edition connecting 000 to 999.<br>Use voice input or remix a sample right away!',
+      startSub: 'Beginner edition connecting 000 to 999.<br>Type or remix a sample and play right away!',
       fromZero: 'Start from Scratch',
       fromZeroSub: 'Begin with card 000 in your own words',
       fromSample: 'Remix a Sample',
       fromSampleSub: 'Edit a ready-made story and play',
+      demoBtn: '🎬 Watch Demo (Auto Walkthrough)',
+      stopDemoBtn: '⏹ Stop Demo',
       pickSampleLen: 'Pick a genre & paragraph count',
       gAll: 'Any',
       gDagashi: 'Candy Shop',
@@ -1407,7 +1550,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       shuffleBtn: '🎲 Shuffle Sample Story!',
       boardShuffle: '🎲 Shuffle Sample',
       firstHint: 'Write a quick opening line',
-      textPlaceholder: 'Type your text... (or tap mic below)',
+      textPlaceholder: 'Type your text...',
       go999First: 'Connect to 999 (END) →',
       addCard: '+ Add Paragraph Card',
       backStart: '← Back to Start',
@@ -1418,6 +1561,8 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       addBranch: '+ Add Branch',
       doneBtn: 'Done',
       playTitle: 'Test Play',
+      workTitlePh: 'Story Title (Optional)',
+      authorNamePh: 'Author Name (Optional)',
       dlHtml: '⬇ Download as HTML',
       dlNote: 'Save to your phone & share your story freely!',
       playBtn999: 'Play this scenario?',
@@ -1428,10 +1573,8 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       langToggle: '日',
       fontGothic: 'Sans',
       fontMincho: 'Serif',
-      voiceListening: 'Listening... tap mic again when done!',
-      voiceUnsupported: 'Voice input is not supported on this browser. You can type normally!',
       roboOk: 'All connected! Ready to play your story!',
-      roboEmpty: (id) => `Card ${id} is still empty! Add a quick line by voice or text.`,
+      roboEmpty: (id) => `Card ${id} is still empty! Add a quick line of text.`,
       roboNoTarget: (id) => `Oops! Card ${id} has an empty link. Pick where it goes!`,
       roboOrphan: (id) => `Card ${id} isn't connected yet! Link it from another card.`,
       roboNo999: 'No path reaches 999 yet! Connect a route to the goal.',
@@ -1834,102 +1977,6 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       ta.focus();
     }
   });
-
-  function attachVoiceInput(micBtn, textarea, wrapEl, hintEl) {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let recognition = null;
-    let isRecording = false;
-    let pressTimer = null;
-    let isLongPress = false;
-
-    function stopRec() {
-      if (!isRecording) return;
-      isRecording = false;
-      micBtn.classList.remove('recording');
-      wrapEl.classList.remove('recording');
-      hintEl.textContent = '';
-      if (recognition) {
-        try { recognition.stop(); } catch (e) {}
-      }
-    }
-
-    function startRec() {
-      if (!SpeechRec) {
-        hintEl.textContent = I18N[lang].voiceUnsupported;
-        return;
-      }
-      if (isRecording) {
-        stopRec();
-        return;
-      }
-      try {
-        recognition = new SpeechRec();
-        recognition.lang = lang === 'ja' ? 'ja-JP' : 'en-US';
-        recognition.interimResults = false;
-        recognition.continuous = false;
-
-        recognition.onstart = () => {
-          isRecording = true;
-          micBtn.classList.add('recording');
-          wrapEl.classList.add('recording');
-          hintEl.textContent = I18N[lang].voiceListening;
-        };
-
-        recognition.onresult = (event) => {
-          const transcript = event.results[0][0].transcript;
-          const space = textarea.value && !textarea.value.endsWith('\n') ? '\n' : '';
-          textarea.value += space + transcript;
-          textarea.dispatchEvent(new Event('input'));
-        };
-
-        recognition.onerror = () => {
-          hintEl.textContent = I18N[lang].voiceUnsupported;
-          stopRec();
-        };
-
-        recognition.onend = () => stopRec();
-        recognition.start();
-      } catch (e) {
-        hintEl.textContent = I18N[lang].voiceUnsupported;
-      }
-    }
-
-    micBtn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      isLongPress = false;
-      pressTimer = setTimeout(() => {
-        isLongPress = true;
-        if (!isRecording) startRec();
-      }, 280);
-    });
-
-    micBtn.addEventListener('pointerup', (e) => {
-      e.preventDefault();
-      clearTimeout(pressTimer);
-      if (isLongPress) stopRec();
-      else if (isRecording) stopRec();
-      else startRec();
-    });
-
-    micBtn.addEventListener('pointercancel', () => {
-      clearTimeout(pressTimer);
-      stopRec();
-    });
-  }
-
-  attachVoiceInput(
-    document.getElementById('fuwan-mic'),
-    document.getElementById('fuwan-text'),
-    document.getElementById('fuwan-wrap'),
-    document.getElementById('fuwan-voice-hint')
-  );
-
-  attachVoiceInput(
-    document.getElementById('edit-mic'),
-    document.getElementById('edit-text'),
-    document.getElementById('edit-wrap'),
-    document.getElementById('edit-voice-hint')
-  );
 
   document.getElementById('btn-from-zero').addEventListener('click', () => {
     document.getElementById('start-screen').style.display = 'none';
@@ -2450,6 +2497,20 @@ You are free to publish, distribute, and sell gamebook works created or edited w
       activeData[c.id] = { text: c.text, isBad: c.isBad, choices: c.choices };
     });
 
+    const rawTitle = document.getElementById('export-title-input').value.trim();
+    const rawAuthor = document.getElementById('export-author-input').value.trim();
+    const safeTitle = escapeHtml(rawTitle);
+    const safeAuthor = escapeHtml(rawAuthor);
+    const docTitle = safeTitle || 'My Gamebook - 0to9';
+
+    let metaBlockHtml = '';
+    if (safeTitle || safeAuthor) {
+      const titleTag = safeTitle ? `<h1 class="book-title">${safeTitle}</h1>` : '';
+      const authorLabel = lang === 'ja' ? `作：${safeAuthor}` : `by ${safeAuthor}`;
+      const authorTag = safeAuthor ? `<div class="book-author">${authorLabel}</div>` : '';
+      metaBlockHtml = `<div class="book-meta">${titleTag}${authorTag}</div>`;
+    }
+
     const cs = getComputedStyle(document.body);
     const bg = cs.getPropertyValue('--bg').trim();
     const surface = cs.getPropertyValue('--surface').trim();
@@ -2486,7 +2547,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Gamebook - 0to9</title>
+<title>${docTitle}</title>
 <style>
   :root{--bg:${bg};--surface:${surface};--text:${textCol};--accent:${accent};--r:#e03131;--b:#1971c2;}
   body.dark{--bg:#151519;--surface:#1e1e24;--text:#f2f2f7;--accent:#d4d4dc;--r:#ff6b6b;--b:#4dabf7;}
@@ -2497,9 +2558,12 @@ You are free to publish, distribute, and sell gamebook works created or edited w
   @keyframes mqS{0%{transform:translateX(0%);}100%{transform:translateX(-200%);}}
   .blk{display:inline-block;animation:blkP 1.05s steps(2,start) infinite;}
   @keyframes blkP{0%,100%{opacity:1;}50%{opacity:.18;}}
-  .book{position:relative;overflow:hidden;width:100%;max-width:480px;background:var(--surface);color:var(--text);border:2px solid transparent;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;flex-direction:column;gap:18px;transition:background .35s,color .35s,border-color .35s,box-shadow .35s;}
+  .book{position:relative;overflow:hidden;width:100%;max-width:480px;background:var(--surface);color:var(--text);border:2px solid transparent;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;flex-direction:column;gap:16px;transition:background .35s,color .35s,border-color .35s,box-shadow .35s;}
   .book.is-bad,body.dark .book.is-bad{background:#171215;color:#d8ced5;border-color:#8b2635;box-shadow:0 16px 40px rgba(0,0,0,0.65);}
   .book.is-bad .txt{background:rgba(255,255,255,0.04);color:#cfc4cc;border-radius:14px;padding:12px 14px;}
+  .book-meta{border-bottom:1px solid rgba(128,128,128,0.22);padding-bottom:12px;z-index:2;}
+  .book-title{margin:0;font-size:1.18rem;line-height:1.4;font-weight:800;}
+  .book-author{margin-top:4px;font-size:0.78rem;opacity:0.72;font-weight:600;}
   .top-row{display:flex;justify-content:space-between;align-items:center;z-index:2;}
   .num{font-size:0.8rem;font-weight:800;opacity:0.75;padding:3px 9px;border-radius:999px;}
   .num.is-bad{background:#4a151e;color:#ff9aa8;opacity:1;letter-spacing:0.05em;}
@@ -2524,6 +2588,7 @@ You are free to publish, distribute, and sell gamebook works created or edited w
 <body class="${isDark ? 'dark' : ''}">
 <div class="book" id="book-box">
   <div class="cf-box" id="cf-box"></div>
+  ${metaBlockHtml}
   <div class="top-row">
     <div class="num" id="p-num">000</div>
     <button type="button" class="mode-btn" id="m-btn">${isDark ? '☀️' : '🌙'}</button>
@@ -2612,7 +2677,12 @@ document.getElementById('m-btn').addEventListener('click',function(){
   });
 
   document.getElementById('btn-save-proj').addEventListener('click', () => {
-    localStorage.setItem('0to9_mobile_draft', JSON.stringify(cards));
+    const payload = {
+      cards,
+      title: document.getElementById('export-title-input').value,
+      author: document.getElementById('export-author-input').value
+    };
+    localStorage.setItem('0to9_mobile_draft', JSON.stringify(payload));
     showRobo(I18N[lang].savedMsg);
   });
 
@@ -2622,11 +2692,262 @@ document.getElementById('m-btn').addEventListener('click',function(){
       showRobo(I18N[lang].noSavedMsg);
       return;
     }
-    cards = JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      cards = parsed;
+    } else {
+      cards = parsed.cards || [];
+      document.getElementById('export-title-input').value = parsed.title || '';
+      document.getElementById('export-author-input').value = parsed.author || '';
+    }
     clearCheckFocus();
     renderBoard();
     showRobo(I18N[lang].loadedMsg);
   });
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  // ===== デモモード（自動操作チュートリアル）エンジン =====
+  let demoRunning = false;
+  let demoAbortToken = 0;
+
+  function demoSleep(ms, token) {
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(() => {
+        if (!demoRunning || demoAbortToken !== token) reject(new Error('DEMO_ABORT'));
+        else resolve();
+      }, ms);
+    });
+  }
+
+  function setDemoCaption(stepText, captionText) {
+    document.getElementById('demo-step-label').textContent = stepText;
+    document.getElementById('demo-caption-text').textContent = captionText;
+  }
+
+  function spawnDemoRipple(x, y) {
+    const rip = document.createElement('div');
+    rip.className = 'demo-ripple';
+    rip.style.left = `${x}px`;
+    rip.style.top = `${y}px`;
+    document.body.appendChild(rip);
+    setTimeout(() => rip.remove(), 600);
+  }
+
+  async function demoMoveAndTap(el, token, doClick = true) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    await demoSleep(320, token);
+    const rect = el.getBoundingClientRect();
+    const x = rect.left + rect.width * 0.52;
+    const y = rect.top + rect.height * 0.55;
+
+    const cursor = document.getElementById('demo-cursor');
+    cursor.style.left = `${x}px`;
+    cursor.style.top = `${y}px`;
+    el.classList.add('demo-highlight');
+    await demoSleep(650, token);
+
+    cursor.classList.add('tapping');
+    spawnDemoRipple(x, y);
+    await demoSleep(180, token);
+    cursor.classList.remove('tapping');
+    el.classList.remove('demo-highlight');
+
+    if (doClick) el.click();
+    await demoSleep(350, token);
+  }
+
+  async function demoTypeText(el, text, token) {
+    if (!el) return;
+    el.value = '';
+    el.focus();
+    for (let i = 0; i < text.length; i++) {
+      el.value += text[i];
+      el.dispatchEvent(new Event('input'));
+      await demoSleep(48, token);
+    }
+    await demoSleep(300, token);
+  }
+
+  function stopDemoMode(resetToStart = true) {
+    demoRunning = false;
+    demoAbortToken++;
+    document.getElementById('demo-banner').classList.remove('active');
+    document.getElementById('demo-caption').classList.remove('active');
+    document.getElementById('demo-cursor').classList.remove('active', 'tapping');
+    document.querySelectorAll('.demo-highlight').forEach(el => el.classList.remove('demo-highlight'));
+
+    if (resetToStart) {
+      clearConfetti();
+      document.getElementById('play-box').classList.remove('is-bad');
+      document.getElementById('play-modal').classList.remove('open');
+      document.getElementById('editor-overlay').classList.remove('open');
+      document.getElementById('workspace').classList.remove('active');
+      document.getElementById('start-screen').style.display = 'flex';
+      clearCheckFocus();
+    }
+  }
+
+  async function runDemoWalkthrough() {
+    if (demoRunning) return;
+    demoRunning = true;
+    const token = ++demoAbortToken;
+    const isEn = lang === 'en';
+
+    document.getElementById('robo-toast').classList.remove('show');
+    document.getElementById('sample-picker').classList.remove('show');
+    document.getElementById('demo-banner').classList.add('active');
+    document.getElementById('demo-caption').classList.add('active');
+
+    const cursor = document.getElementById('demo-cursor');
+    cursor.style.left = '50%';
+    cursor.style.top = '45%';
+    cursor.classList.add('active');
+
+    try {
+      // STEP 1
+      setDemoCaption(
+        isEn ? 'STEP 1 / 5 : Start' : 'STEP 1 / 5：まずはスタート',
+        isEn
+          ? 'Welcome! Let’s make a mini gamebook from scratch. Tap "Start from Scratch"!'
+          : 'ようこそ！まずは「一から作りたい」をタップして物語を書き始めるよ！'
+      );
+      await demoSleep(1200, token);
+      await demoMoveAndTap(document.getElementById('btn-from-zero'), token, true);
+
+      // STEP 2
+      setDemoCaption(
+        isEn ? 'STEP 2 / 5 : Write 000' : 'STEP 2 / 5：000（始まり）を書く',
+        isEn
+          ? 'Type your opening scene into card 000, then connect it to 999 (END)!'
+          : '最初のカード「000」に導入文を入力して、ゴールの「999」へつなぐよ！'
+      );
+      await demoSleep(800, token);
+      const fuwanTa = document.getElementById('fuwan-text');
+      await demoMoveAndTap(fuwanTa, token, false);
+      await demoTypeText(
+        fuwanTa,
+        isEn
+          ? 'You find a glowing key on a quiet moonlit desk.'
+          : '月明かりの机の上に、淡く光る小さな鍵が置かれている。',
+        token
+      );
+      await demoMoveAndTap(document.getElementById('btn-fuwan-to-999'), token, true);
+
+      // STEP 3
+      setDemoCaption(
+        isEn ? 'STEP 3 / 5 : Edit Cards & Links' : 'STEP 3 / 5：カード編集＆分岐リンク',
+        isEn
+          ? 'Tap any card on the board to edit text and add choices linking to other cards!'
+          : '盤面のカードをタップすると中身を編集できるよ！「001」を開いて分岐を作ってみよう！'
+      );
+      await demoSleep(1100, token);
+      const card001 = document.querySelector('.mochi-card[data-id="001"]');
+      await demoMoveAndTap(card001, token, true);
+
+      const editTa = document.getElementById('edit-text');
+      await demoMoveAndTap(editTa, token, false);
+      await demoTypeText(
+        editTa,
+        isEn
+          ? 'Two doors stand ahead: a **Golden Door** and a [red]Rusty Trapdoor[/red].'
+          : '目の前には**黄金の扉**と、[red]古びた落とし戸[/red]がある！',
+        token
+      );
+
+      // 分岐の1つ目を書き換え
+      const firstChoiceInput = document.querySelector('#choices-list .choice-label-input');
+      if (firstChoiceInput) {
+        await demoMoveAndTap(firstChoiceInput, token, false);
+        await demoTypeText(
+          firstChoiceInput,
+          isEn ? 'Open the Golden Door → 999' : '黄金の扉を開ける',
+          token
+        );
+      }
+
+      // 分岐を1つ追加して 002 へつなぐ
+      await demoMoveAndTap(document.getElementById('btn-add-choice'), token, true);
+      const allChoiceInputs = document.querySelectorAll('#choices-list .choice-label-input');
+      const allChoiceSelects = document.querySelectorAll('#choices-list .choice-target-select');
+      const secondInput = allChoiceInputs[allChoiceInputs.length - 1];
+      const secondSelect = allChoiceSelects[allChoiceSelects.length - 1];
+      if (secondInput && secondSelect) {
+        await demoMoveAndTap(secondInput, token, false);
+        await demoTypeText(
+          secondInput,
+          isEn ? 'Peek into the trapdoor' : '落とし戸を覗き込む',
+          token
+        );
+        secondSelect.value = '002';
+        secondSelect.dispatchEvent(new Event('change'));
+        await demoSleep(400, token);
+      }
+
+      await demoMoveAndTap(document.getElementById('btn-done-edit'), token, true);
+
+      // 002をBAD ENDにしてみる
+      setDemoCaption(
+        isEn ? 'STEP 4 / 5 : Set a BAD END' : 'STEP 4 / 5：BAD ENDも作れる！',
+        isEn
+          ? 'Let’s make card 002 a dramatic BAD END! Check "Set as BAD END" and save.'
+          : '次は「002」をBAD ENDにしてみよう！チェックを入れるだけで演出が変わるよ！'
+      );
+      await demoSleep(900, token);
+      const card002 = document.querySelector('.mochi-card[data-id="002"]');
+      await demoMoveAndTap(card002, token, true);
+
+      const editTa2 = document.getElementById('edit-text');
+      await demoMoveAndTap(editTa2, token, false);
+      await demoTypeText(
+        editTa2,
+        isEn
+          ? 'Foot slipped! You fell into an endless marshmallow pit... (BAD END)'
+          : '足を滑らせて底なしの暗闇へ落ちてしまった……！（BAD END）',
+        token
+      );
+      await demoMoveAndTap(document.getElementById('edit-bad-end'), token, true);
+      await demoMoveAndTap(document.getElementById('btn-done-edit'), token, true);
+
+      // STEP 5: テストプレイ＆書き出し
+      setDemoCaption(
+        isEn ? 'STEP 5 / 5 : Test Play & Export' : 'STEP 5 / 5：試遊＆HTML書き出し！',
+        isEn
+          ? 'Colored lines show all links! Tap "Play this scenario?" on 999 to test & download HTML!'
+          : 'カラフルな線で繋がりを確認したら、999のボタンからテストプレイ＆HTML保存ができるよ！'
+      );
+      await demoSleep(1200, token);
+      await demoMoveAndTap(document.getElementById('btn-test-play'), token, true);
+      await demoSleep(1000, token);
+
+      // 000 -> 001 -> 999 と実際に遊んで見せる
+      const playCh1 = document.querySelector('#play-choices .play-choice-btn');
+      await demoMoveAndTap(playCh1, token, true);
+      await demoSleep(900, token);
+
+      const playCh2 = document.querySelector('#play-choices .play-choice-btn');
+      await demoMoveAndTap(playCh2, token, true);
+
+      setDemoCaption(
+        isEn ? 'DEMO COMPLETE! 🎉' : 'デモ完了！🎉 さあ作ってみよう！',
+        isEn
+          ? 'Enter an optional title & author below and download as a single HTML file! Returning to start...'
+          : '下にタイトルや著者名を入れてHTML保存すれば完成！まもなく最初の画面に戻るよ！'
+      );
+      await demoSleep(3200, token);
+      stopDemoMode(true);
+    } catch (e) {
+      if (e && e.message !== 'DEMO_ABORT') {
+        stopDemoMode(true);
+      }
+    }
+  }
+
+  document.getElementById('btn-start-demo').addEventListener('click', runDemoWalkthrough);
+  document.getElementById('btn-stop-demo').addEventListener('click', () => stopDemoMode(true));
 
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
