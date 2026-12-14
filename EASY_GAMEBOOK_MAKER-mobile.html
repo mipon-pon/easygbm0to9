@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<!--
+====================================================================================================================
+かんたんゲームブック作成ツール ゼロtoナイン for モバイル | EASY GAMEBOOK MAKER 0 ≫ 9 for mobile
+Copyright (c) 2026 みぽん (OMIGRU-CIE / Melting GaaMee)
+
+【ご利用にあたって（制作者より） / Terms of Use (From the Creator)】
+1. カスタマイズについて / Customization
+ご自身の執筆や制作のしやすさに合わせて、コードを自由に改変・調整して使っていただけます。
+改造・改変される際は、制作者名「みぽん」およびサークル名「OMIGRU-CIE / Melting GaaMee」の表記は
+なるべく消さずに残してください（ご自身の署名やクレジットとの併記はOKです）。
+You are free to modify and customize this code to suit your writing and creation style.
+When modifying or customizing, please keep the creator name "みぽん" and circle name
+"OMIGRU-CIE / Melting GaaMee" whenever possible (co-crediting your own name/signature is OK).
+
+2. 再配布・転売について / Redistribution & Resale
+本ツール（および改変したツール本体ファイル）の再配布、転売、第三者への共有・譲渡はご遠慮ください。
+Redistribution, resale, or sharing/transferring this tool (or modified tool files) to third parties is prohibited.
+
+3. 制作された作品について / Created Works
+本ツールで作った・整えたゲームブック作品の公開や配布、販売は自由です。ぜひご自身の作品としてお楽しみください。
+You are free to publish, distribute, and sell gamebook works created or edited with this tool.
+====================================================================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>0to9 mobile - ゲームブック制作ツール入門編</title>
+<style>
+  :root {
+    --bg: #f4f4f6;
+    --surface: #ffffff;
+    --surface-sub: #eaecef;
+    --text: #222225;
+    --text-muted: #777780;
+    --accent: #333338;
+    --accent-text: #ffffff;
+    --border: #d4d4dc;
+    --bad: #55555e;
+    --end: #111114;
+    --glass: rgba(244, 244, 246, 0.72);
+    --font-main: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --mochi-0: #ffffff;
+    --mochi-1: #f9f9fb;
+    --mochi-2: #f1f1f5;
+    --mochi-3: #e8e8ee;
+    --deco-red: #e03131;
+    --deco-blue: #1971c2;
+  }
+
+  body.theme-yumekawa {
+    --bg: #fff5f9;
+    --surface: #ffffff;
+    --surface-sub: #ffeaf3;
+    --text: #5a4452;
+    --text-muted: #9e8294;
+    --accent: #ff8fb8;
+    --accent-text: #ffffff;
+    --border: #ffd1e3;
+    --bad: #b598ff;
+    --end: #ff6fa5;
+    --glass: rgba(255, 240, 247, 0.75);
+    --shadow: 0 8px 24px rgba(255, 143, 184, 0.18);
+    --mochi-0: #fff0f6;
+    --mochi-1: #f0f9ff;
+    --mochi-2: #f4fff0;
+    --mochi-3: #fffbe6;
+    --deco-red: #f03e3e;
+    --deco-blue: #1c7ed6;
+  }
+
+  body.dark-mode {
+    --bg: #151519;
+    --surface: #1e1e24;
+    --surface-sub: #282830;
+    --text: #f2f2f7;
+    --text-muted: #9c9ca8;
+    --accent: #d4d4dc;
+    --accent-text: #151519;
+    --border: #34343e;
+    --bad: #9b8cff;
+    --end: #ffffff;
+    --glass: rgba(21, 21, 25, 0.78);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --mochi-0: #222229;
+    --mochi-1: #20252b;
+    --mochi-2: #24202b;
+    --mochi-3: #27251f;
+    --deco-red: #ff6b6b;
+    --deco-blue: #4dabf7;
+  }
+
+  body.theme-yumekawa.dark-mode {
+    --bg: #1d141b;
+    --surface: #281b25;
+    --surface-sub: #342230;
+    --text: #ffeef6;
+    --text-muted: #b898ab;
+    --accent: #ff9ec2;
+    --accent-text: #24121d;
+    --border: #462e40;
+    --bad: #c5a8ff;
+    --end: #ffb3cf;
+    --glass: rgba(29, 20, 27, 0.78);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --mochi-0: #2d1e29;
+    --mochi-1: #1e2830;
+    --mochi-2: #242d22;
+    --mochi-3: #2e291e;
+    --deco-red: #ff8787;
+    --deco-blue: #74c0fc;
+  }
+
+  body.font-mincho {
+    --font-main: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    transition: background 0.35s ease, color 0.35s ease;
+  }
+
+  .txt-red { color: var(--deco-red); font-weight: 700; }
+  .txt-blue { color: var(--deco-blue); font-weight: 700; }
+  .txt-under { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+
+  .txt-marquee {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  .txt-marquee > span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marqueeScroll 6.5s linear infinite;
+  }
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-200%); }
+  }
+
+  .txt-blink {
+    display: inline-block;
+    animation: blinkPulse 1.05s steps(2, start) infinite;
+  }
+  @keyframes blinkPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.18; }
+  }
+
+  header {
+    width: 100%;
+    max-width: 480px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    z-index: 20;
+  }
+
+  .logo {
+    font-weight: 800;
+    font-size: 1.08rem;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .logo .mono-phone {
+    font-size: 1rem;
+    filter: grayscale(100%) contrast(125%);
+    line-height: 1;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  button.tool-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 0 9px;
+    height: 28px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    transition: transform 0.15s ease, background 0.25s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  button.tool-btn:active {
+    transform: scale(0.94);
+  }
+
+  button.color-capsule {
+    padding: 0 6px;
+    gap: 3px;
+  }
+
+  .capsule-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(128,128,128,0.35);
+  }
+
+  .capsule-dot.c-mono-a { background: #222225; }
+  .capsule-dot.c-mono-b { background: #ffffff; }
+  .capsule-dot.c-yume-a { background: #ff8fb8; }
+  .capsule-dot.c-yume-b { background: #9be7ff; }
+
+  button.bulb-btn {
+    width: 28px;
+    padding: 0;
+    font-size: 0.9rem;
+    animation: gentleBulbGlow 6s ease-in-out infinite;
+  }
+
+  @keyframes gentleBulbGlow {
+    0%   { background: #fff4e6; border-color: #ffd8a8; }
+    25%  { background: #fff0f6; border-color: #fcc2d7; }
+    50%  { background: #e7f5ff; border-color: #a5d8ff; }
+    75%  { background: #ebfbee; border-color: #b2f2bb; }
+    100% { background: #fff4e6; border-color: #ffd8a8; }
+  }
+
+  body.dark-mode button.bulb-btn {
+    animation: gentleBulbGlowDark 6s ease-in-out infinite;
+  }
+
+  @keyframes gentleBulbGlowDark {
+    0%   { background: #33271a; border-color: #664d33; }
+    25%  { background: #331c26; border-color: #66384c; }
+    50%  { background: #1a2936; border-color: #34526b; }
+    75%  { background: #1c2e21; border-color: #385c42; }
+    100% { background: #33271a; border-color: #664d33; }
+  }
+
+  button.icon-only-btn {
+    width: 28px;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+
+  main {
+    width: 100%;
+    max-width: 480px;
+    flex: 1;
+    padding: 8px 16px 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #start-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: 24px 8px;
+  }
+
+  .start-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+
+  .start-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .start-choices {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .big-choice-btn {
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 22px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.18s ease;
+  }
+
+  .big-choice-btn.primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .big-choice-btn small {
+    font-size: 0.76rem;
+    font-weight: 400;
+    opacity: 0.88;
+  }
+
+  .sample-picker {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .sample-picker.show {
+    display: flex;
+  }
+
+  .genre-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .genre-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .genre-chip.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .sample-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .sample-pill {
+    flex: 1;
+    padding: 10px 6px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+
+  .sample-pill small {
+    font-size: 0.68rem;
+    font-weight: 500;
+    opacity: 0.82;
+  }
+
+  #workspace {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+  }
+
+  #workspace.active {
+    display: flex;
+  }
+
+  @keyframes fuwan {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-7px) scale(1.015); }
+  }
+
+  .fuwan-stage {
+    flex: 1;
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fuwan-card {
+    width: 92%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    animation: fuwan 3.6s ease-in-out infinite;
+    position: relative;
+  }
+
+  .board-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  #link-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .mochi-card {
+    position: relative;
+    z-index: 2;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 12px 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.3s ease, opacity 0.3s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 86px;
+  }
+
+  .mochi-card:active {
+    transform: scale(0.96);
+  }
+
+  .mochi-card.c0 { background: var(--mochi-0); }
+  .mochi-card.c1 { background: var(--mochi-1); }
+  .mochi-card.c2 { background: var(--mochi-2); }
+  .mochi-card.c3 { background: var(--mochi-3); }
+
+  .mochi-card.is-empty {
+    border-style: dashed;
+    opacity: 0.78;
+  }
+
+  .mochi-card.is-bad {
+    border-color: var(--bad);
+  }
+
+  .mochi-card.is-end {
+    border-color: var(--end);
+    border-width: 2.5px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .board-wrapper.checking-mode .mochi-card.ok-card {
+    filter: blur(4px) opacity(0.45);
+    transform: scale(0.96);
+  }
+
+  .board-wrapper.checking-mode .mochi-card.ng-card {
+    filter: none;
+    transform: scale(1.05);
+    box-shadow: 0 0 0 4px var(--accent), 0 12px 28px rgba(0,0,0,0.22);
+    z-index: 6;
+    animation: pulseNg 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulseNg {
+    0%, 100% { transform: scale(1.04); }
+    50% { transform: scale(1.08); }
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  .card-num {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-sub);
+    user-select: none;
+  }
+
+  .card-tag {
+    font-size: 0.65rem;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: var(--bad);
+    color: #fff;
+  }
+
+  .card-preview {
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-all;
+  }
+
+  .card-links-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: auto;
+  }
+
+  .mini-dot {
+    font-size: 0.62rem;
+    padding: 1px 5px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .tenkey-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .add-card-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 16px;
+    border: 1.5px dashed var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  #editor-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  #editor-overlay.open {
+    display: flex;
+  }
+
+  .focus-card {
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 28px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: popIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .focus-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .focus-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .deco-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .deco-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+
+  .deco-chip {
+    width: 31px;
+    height: 30px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.12s ease, background 0.15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    flex-shrink: 0;
+  }
+
+  .deco-chip:active {
+    transform: scale(0.9);
+  }
+
+  .deco-chip.eraser-chip {
+    background: var(--surface);
+    border-style: dashed;
+  }
+
+  .deco-chip.secret-chip {
+    display: none;
+  }
+
+  .deco-bar.unlocked .deco-chip.secret-chip {
+    display: inline-flex;
+    animation: chipPopIn 0.24s cubic-bezier(0.2, 1.25, 0.4, 1);
+  }
+
+  @keyframes chipPopIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .dot-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    pointer-events: none;
+  }
+
+  .dot-swatch.red { background: #e03131; }
+  .dot-swatch.blue { background: #1971c2; }
+
+  .textarea-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .voice-wave {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 88% 85%, var(--accent) 0%, transparent 65%);
+    transition: opacity 0.25s ease;
+  }
+
+  .textarea-wrap.recording .voice-wave {
+    opacity: 0.22;
+    animation: wavePulse 1s ease-in-out infinite;
+  }
+
+  @keyframes wavePulse {
+    0%, 100% { transform: scale(0.98); }
+    50% { transform: scale(1.02); }
+  }
+
+  textarea.card-input {
+    width: 100%;
+    min-height: 118px;
+    border-radius: 18px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding: 14px 46px 14px 14px;
+    resize: none;
+    position: relative;
+    z-index: 2;
+  }
+
+  textarea.card-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .mic-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-muted);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+    user-select: none;
+  }
+
+  .mic-btn.recording {
+    transform: scale(1.22);
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .voice-hint {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    min-height: 0.8em;
+  }
+
+  .choices-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .choice-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .choice-label-input {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+  }
+
+  .choice-target-select {
+    padding: 8px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .del-choice-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .editor-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill-action {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    user-select: none;
+  }
+
+  .pill-action.primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  #robo-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(calc(100% + 56px));
+    visibility: hidden;
+    width: calc(100% - 32px);
+    max-width: 448px;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    padding: 12px 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 60;
+    transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1), visibility 0.28s;
+  }
+
+  #robo-toast.show {
+    transform: translateX(-50%) translateY(0);
+    visibility: visible;
+  }
+
+  .robo-icon {
+    font-size: 1.6rem;
+    filter: grayscale(100%) contrast(120%);
+    flex-shrink: 0;
+  }
+
+  .robo-text {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  /* 試遊＆HTMLダウンロードモーダル */
+  #play-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    z-index: 70;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  #play-modal.open {
+    display: flex;
+  }
+
+  .play-box {
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid transparent;
+    border-radius: 26px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    overflow: hidden;
+    position: relative;
+    transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  /* テストプレイ画面の BAD END 演出 */
+  .play-box.is-bad {
+    background: #171215;
+    color: #e4dbe1;
+    border-color: #8b2635;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.75);
+  }
+
+  .play-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    z-index: 3;
+  }
+
+  .play-box.is-bad .play-header {
+    border-bottom-color: rgba(139, 38, 53, 0.55);
+  }
+
+  .play-badge {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    padding: 2px 8px;
+    border-radius: 999px;
+    align-self: flex-start;
+  }
+
+  .play-box.is-bad .play-badge {
+    background: #4a151e;
+    color: #ff9aa8;
+    letter-spacing: 0.04em;
+  }
+
+  .play-stage-anim {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2;
+    overflow-y: auto;
+  }
+
+  @keyframes slideCardIn {
+    0% {
+      opacity: 0;
+      transform: translateX(22px) scale(0.985);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  .play-stage-anim.sliding {
+    animation: slideCardIn 0.28s cubic-bezier(0.22, 0.9, 0.32, 1);
+  }
+
+  @keyframes badShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+
+  .play-stage-anim.bad-shake {
+    animation: badShake 0.4s ease-in-out;
+  }
+
+  .play-story-text {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    min-height: 100px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: var(--surface-sub);
+    transition: background 0.35s ease, color 0.35s ease;
+  }
+
+  .play-box.is-bad .play-story-text {
+    background: rgba(255, 255, 255, 0.05);
+    color: #d6cbd2;
+  }
+
+  .play-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .play-choice-btn {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .play-box.is-bad .play-choice-btn {
+    border-color: #8b2635;
+    background: rgba(139, 38, 53, 0.22);
+    color: #f3eaef;
+  }
+
+  .play-choice-btn:active {
+    transform: scale(0.98);
+  }
+
+  .confetti-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+    border-radius: 26px;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -14px;
+    border-radius: 2px;
+    opacity: 0.9;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% {
+      transform: translateY(-10px) translateX(0) rotate(0deg);
+      opacity: 0.95;
+    }
+    50% {
+      transform: translateY(180px) translateX(14px) rotate(190deg);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(390px) translateX(-10px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  .play-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 3;
+  }
+
+  .play-box.is-bad .play-footer {
+    border-top-color: rgba(139, 38, 53, 0.55);
+  }
+
+  .sub-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+
+  .sub-link {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  footer.app-footer {
+    width: 100%;
+    max-width: 480px;
+    margin-top: auto;
+    padding: 16px 16px 20px;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    0to9 <span class="mono-phone" aria-label="mobile">📱</span>
+  </div>
+  <div class="toolbar">
+    <button class="tool-btn color-capsule" id="btn-theme" title="Theme">
+      <span class="capsule-dot c-mono-a"></span><span class="capsule-dot c-mono-b"></span>
+    </button>
+    <button class="tool-btn bulb-btn" id="btn-bulb" title="Random Color">💡</button>
+    <button class="tool-btn icon-only-btn" id="btn-dark" title="Light / Dark">🌙</button>
+    <button class="tool-btn" id="btn-font">ゴシック</button>
+    <button class="tool-btn" id="btn-lang">EN</button>
+  </div>
+</header>
+
+<main>
+  <section id="start-screen">
+    <div class="start-title" data-i18n="startTitle">スマホでかんたん<br>ゲームブック制作</div>
+    <div class="start-sub" data-i18n="startSub">000から999へつなぐ入門編。<br>音声入力やサンプル改造ですぐに遊べるよ！</div>
+
+    <div class="start-choices">
+      <button class="big-choice-btn primary" id="btn-from-zero">
+        <span data-i18n="fromZero">一から作りたい</span>
+        <small data-i18n="fromZeroSub">000のカードから自分の言葉でスタート</small>
+      </button>
+
+      <button class="big-choice-btn" id="btn-from-sample">
+        <span data-i18n="fromSample">サンプルを改造したい</span>
+        <small data-i18n="fromSampleSub">できている物語をいじって遊ぼう</small>
+      </button>
+
+      <div class="sample-picker" id="sample-picker">
+        <div style="font-size:0.78rem;font-weight:700;" data-i18n="pickSampleLen">ジャンルとパラグラフ数を選んでね</div>
+        <div class="genre-pills" id="genre-pills">
+          <button type="button" class="genre-chip active" data-genre="all" data-i18n="gAll">おまかせ</button>
+          <button type="button" class="genre-chip" data-genre="dagashi" data-i18n="gDagashi">駄菓子屋</button>
+          <button type="button" class="genre-chip" data-genre="clock" data-i18n="gClock">時計塔</button>
+          <button type="button" class="genre-chip" data-genre="horror" data-i18n="gHorror">ホラー</button>
+          <button type="button" class="genre-chip" data-genre="comedy" data-i18n="gComedy">日常コメディ</button>
+          <button type="button" class="genre-chip" data-genre="fantasy" data-i18n="gFantasy">ファンタジー</button>
+        </div>
+        <div class="sample-row">
+          <button class="sample-pill" data-len="9">
+            <span data-i18n="len9">9個</span><br><small data-i18n="len9Sub">ベーシック</small>
+          </button>
+          <button class="sample-pill" data-len="12">
+            <span data-i18n="len12">12個</span><br><small data-i18n="len12Sub">ちょい長め</small>
+          </button>
+          <button class="sample-pill" data-len="17">
+            <span data-i18n="len17">17個</span><br><small data-i18n="len17Sub">しっかり</small>
+          </button>
+        </div>
+        <button class="tool-btn" id="btn-shuffle-sample" style="align-self:center;" data-i18n="shuffleBtn">🎲 サンプル文をシャッフル！</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="workspace">
+    <div class="fuwan-stage" id="fuwan-stage">
+      <div class="fuwan-card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <span class="card-num">000 START</span>
+          <span style="font-size:0.72rem;color:var(--text-muted);" data-i18n="firstHint">まずは一言入れてみよう</span>
+        </div>
+        <div class="textarea-wrap" id="fuwan-wrap">
+          <div class="voice-wave"></div>
+          <textarea class="card-input" id="fuwan-text" data-i18n-ph="textPlaceholder" placeholder="本文を入力してね…（右下のマイクでもOK）"></textarea>
+          <button type="button" class="mic-btn" id="fuwan-mic" title="Voice">🎤</button>
+        </div>
+        <div class="voice-hint" id="fuwan-voice-hint"></div>
+        <button class="pill-action primary" id="btn-fuwan-to-999" style="width:100%;margin-top:10px;padding:13px;" data-i18n="go999First">999（END）へつなぐ →</button>
+      </div>
+    </div>
+
+    <div class="board-wrapper" id="board-wrapper" style="display:none;">
+      <svg id="link-svg"></svg>
+      <div id="slot-000"></div>
+      <div class="tenkey-grid" id="tenkey-grid"></div>
+      <button class="add-card-btn" id="btn-add-card" data-i18n="addCard">+ カード（パラグラフ）を増やす</button>
+      <div id="slot-999"></div>
+
+      <div class="sub-bar">
+        <button class="sub-link" id="btn-back-start" data-i18n="backStart">← 最初に戻る</button>
+        <button class="sub-link" id="btn-board-shuffle" data-i18n="boardShuffle">🎲 サンプル文をシャッフル</button>
+        <div>
+          <button class="sub-link" id="btn-save-proj" data-i18n="saveProj">途中保存</button> /
+          <button class="sub-link" id="btn-load-proj" data-i18n="loadProj">復元</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 曇りガラス編集モーダル -->
+<div id="editor-overlay">
+  <div class="focus-card" id="focus-card">
+    <div class="focus-header">
+      <div class="focus-title">
+        <span class="card-num" id="edit-num" style="cursor:pointer;">001</span>
+        <label style="font-size:0.75rem;display:flex;align-items:center;gap:4px;cursor:pointer;" id="bad-end-toggle-wrap">
+          <input type="checkbox" id="edit-bad-end"> <span data-i18n="badEndLabel">BAD ENDにする</span>
+        </label>
+      </div>
+      <button class="tool-btn" id="btn-close-editor">✕</button>
+    </div>
+
+    <div class="textarea-wrap" id="edit-wrap">
+      <div class="voice-wave"></div>
+      <textarea class="card-input" id="edit-text" data-i18n-ph="textPlaceholder" placeholder="本文を入力してね…"></textarea>
+      <button type="button" class="mic-btn" id="edit-mic">🎤</button>
+    </div>
+
+    <div class="deco-bar" id="deco-bar">
+      <div class="deco-group">
+        <button type="button" class="deco-chip" data-deco="bold" aria-label="Bold"><strong>B</strong></button>
+        <button type="button" class="deco-chip" data-deco="red" aria-label="Red"><span class="dot-swatch red"></span></button>
+        <button type="button" class="deco-chip" data-deco="blue" aria-label="Blue"><span class="dot-swatch blue"></span></button>
+        <button type="button" class="deco-chip" data-deco="under" aria-label="Underline"><span style="text-decoration:underline;">U</span></button>
+        <button type="button" class="deco-chip secret-chip" data-deco="blink" aria-label="Blink">✨</button>
+        <button type="button" class="deco-chip secret-chip" data-deco="marquee" aria-label="Marquee">⇔</button>
+      </div>
+      <button type="button" class="deco-chip eraser-chip" id="btn-clear-deco" aria-label="Clear tags" title="Clear tags">🧹</button>
+    </div>
+
+    <div class="voice-hint" id="edit-voice-hint"></div>
+
+    <div class="choices-section" id="choices-section">
+      <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);" data-i18n="branchLabel">どこへ進む？（リンク先）</div>
+      <div id="choices-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <button type="button" class="tool-btn" id="btn-add-choice" style="align-self:flex-start;" data-i18n="addBranch">+ 分岐を増やす</button>
+    </div>
+
+    <div class="editor-actions">
+      <button type="button" class="pill-action primary" id="btn-done-edit" data-i18n="doneBtn">決定して盤面へ</button>
+    </div>
+  </div>
+</div>
+
+<!-- モノクロ案内人ロボット -->
+<div id="robo-toast">
+  <div class="robo-icon">🤖</div>
+  <div class="robo-text" id="robo-text"></div>
+  <button class="tool-btn" id="btn-close-robo">OK</button>
+</div>
+
+<!-- 試遊＆HTMLダウンロードモーダル -->
+<div id="play-modal">
+  <div class="play-box" id="play-box">
+    <div class="confetti-layer" id="confetti-layer"></div>
+    <div class="play-header">
+      <strong id="play-title" data-i18n="playTitle">テストプレイ</strong>
+      <button class="tool-btn" id="btn-close-play">✕</button>
+    </div>
+    <div class="play-stage-anim" id="play-stage-anim">
+      <div class="play-badge" id="play-badge">000</div>
+      <div class="play-story-text" id="play-story-text"></div>
+      <div class="play-choices" id="play-choices"></div>
+    </div>
+
+    <div class="play-footer">
+      <button class="pill-action primary" id="btn-download-html" data-i18n="dlHtml">⬇ html形式でダウンロード</button>
+      <div style="font-size:0.68rem;color:var(--text-muted);text-align:center;" data-i18n="dlNote">
+        気に入ったらスマホに保存して、自分の作品として無料頒布できるよ！
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="app-footer">© 2026 みぽん(OMIGRU-CIE) / Melting GaaMee</footer>
+
+<script>
+(() => {
+  let lang = 'ja';
+  let themeMode = 'mono'; // 'mono' | 'yumekawa' | 'random'
+  let isDark = false;
+  let randomHue = null;
+  let fontMode = 'gothic'; // 'gothic' | 'mincho'
+  let selectedGenre = 'all';
+  let cards = [];
+  let editingId = null;
+
+  const LINE_COLORS = [
+    '#ff6b8b', '#4dabf7', '#51cf66', '#fcc419', '#9775fa',
+    '#ff922b', '#20c997', '#f06595', '#339af0', '#94d82d'
+  ];
+
+  const I18N = {
+    ja: {
+      startTitle: 'スマホでかんたん<br>ゲームブック制作',
+      startSub: '000から999へつなぐ入門編。<br>音声入力やサンプル改造ですぐに遊べるよ！',
+      fromZero: '一から作りたい',
+      fromZeroSub: '000のカードから自分の言葉でスタート',
+      fromSample: 'サンプルを改造したい',
+      fromSampleSub: 'できている物語をいじって遊ぼう',
+      pickSampleLen: 'ジャンルとパラグラフ数を選んでね',
+      gAll: 'おまかせ',
+      gDagashi: '駄菓子屋',
+      gClock: '時計塔',
+      gHorror: 'ホラー',
+      gComedy: '日常コメディ',
+      gFantasy: 'ファンタジー',
+      len9: '9個',
+      len9Sub: 'ベーシック',
+      len12: '12個',
+      len12Sub: 'ちょい長め',
+      len17: '17個',
+      len17Sub: 'しっかり',
+      shuffleBtn: '🎲 サンプル文をシャッフル！',
+      boardShuffle: '🎲 サンプル文をシャッフル',
+      firstHint: 'まずは一言入れてみよう',
+      textPlaceholder: '本文を入力してね…（右下のマイクでもOK）',
+      go999First: '999（END）へつなぐ →',
+      addCard: '+ カード（パラグラフ）を増やす',
+      backStart: '← 最初に戻る',
+      saveProj: '途中保存',
+      loadProj: '復元',
+      badEndLabel: 'BAD ENDにする',
+      branchLabel: 'どこへ進む？（リンク先）',
+      addBranch: '+ 分岐を増やす',
+      doneBtn: '決定して盤面へ',
+      playTitle: 'テストプレイ',
+      dlHtml: '⬇ html形式でダウンロード',
+      dlNote: '気に入ったらスマホに保存して、自分の作品として無料頒布できるよ！',
+      playBtn999: 'このシナリオで遊んでみる？',
+      choicePlaceholder: '選択肢のセリフ',
+      emptyCardLabel: '（未入力）',
+      restartBtn: '↻ 最初からもう一度遊ぶ',
+      badRestartBtn: '☠ やり直す（000へ）',
+      langToggle: 'EN',
+      fontGothic: 'ゴシック',
+      fontMincho: '明朝',
+      voiceListening: '聴いてるよ…話し終わったらもう一度タップ！',
+      voiceUnsupported: 'このブラウザでは音声入力が使えないみたい。文字入力でそのまま使えるよ！',
+      roboOk: 'バッチリ全部繋がったよ！さっそく遊んでみよう！',
+      roboEmpty: (id) => `『${id}』の本文が空っぽだよ！声か文字でちょっと入れてみてね`,
+      roboNoTarget: (id) => `『${id}』の行き先がまだ空っぽだよ！どこへ進むか選んでね`,
+      roboOrphan: (id) => `『${id}』がまだどこからも繋がってないよ！他のカードから繋げてあげよう`,
+      roboNo999: 'まだ『999』まで道が繋がってないみたい！ゴールへ繋げてみよう',
+      savedMsg: 'ブラウザに途中経過を保存したよ！',
+      loadedMsg: '保存していたデータを復元したよ！',
+      noSavedMsg: 'まだ保存されたデータがないみたい！'
+    },
+    en: {
+      startTitle: 'Easy Mobile<br>Gamebook Maker',
+      startSub: 'Beginner edition connecting 000 to 999.<br>Use voice input or remix a sample right away!',
+      fromZero: 'Start from Scratch',
+      fromZeroSub: 'Begin with card 000 in your own words',
+      fromSample: 'Remix a Sample',
+      fromSampleSub: 'Edit a ready-made story and play',
+      pickSampleLen: 'Pick a genre & paragraph count',
+      gAll: 'Any',
+      gDagashi: 'Candy Shop',
+      gClock: 'Clocktower',
+      gHorror: 'Horror',
+      gComedy: 'Comedy',
+      gFantasy: 'Fantasy',
+      len9: '9 cards',
+      len9Sub: 'Basic',
+      len12: '12 cards',
+      len12Sub: 'Medium',
+      len17: '17 cards',
+      len17Sub: 'Longer',
+      shuffleBtn: '🎲 Shuffle Sample Story!',
+      boardShuffle: '🎲 Shuffle Sample',
+      firstHint: 'Write a quick opening line',
+      textPlaceholder: 'Type your text... (or tap mic below)',
+      go999First: 'Connect to 999 (END) →',
+      addCard: '+ Add Paragraph Card',
+      backStart: '← Back to Start',
+      saveProj: 'Save Draft',
+      loadProj: 'Load Draft',
+      badEndLabel: 'Set as BAD END',
+      branchLabel: 'Where to next? (Links)',
+      addBranch: '+ Add Branch',
+      doneBtn: 'Done',
+      playTitle: 'Test Play',
+      dlHtml: '⬇ Download as HTML',
+      dlNote: 'Save to your phone & share your story freely!',
+      playBtn999: 'Play this scenario?',
+      choicePlaceholder: 'Choice text',
+      emptyCardLabel: '(Empty)',
+      restartBtn: '↻ Play again from 000',
+      badRestartBtn: '☠ Try again (from 000)',
+      langToggle: '日',
+      fontGothic: 'Sans',
+      fontMincho: 'Serif',
+      voiceListening: 'Listening... tap mic again when done!',
+      voiceUnsupported: 'Voice input is not supported on this browser. You can type normally!',
+      roboOk: 'All connected! Ready to play your story!',
+      roboEmpty: (id) => `Card ${id} is still empty! Add a quick line by voice or text.`,
+      roboNoTarget: (id) => `Oops! Card ${id} has an empty link. Pick where it goes!`,
+      roboOrphan: (id) => `Card ${id} isn't connected yet! Link it from another card.`,
+      roboNo999: 'No path reaches 999 yet! Connect a route to the goal.',
+      savedMsg: 'Draft saved in your browser!',
+      loadedMsg: 'Draft restored!',
+      noSavedMsg: 'No saved draft found yet!'
+    }
+  };
+
+  const SAMPLE_THEMES = {
+    ja: [
+      {
+        key: 'dagashi',
+        title: '深夜の駄菓子屋',
+        start: '深夜0時すぎ、見知らぬ路地裏で明かりのついた**駄菓子屋**を見つけた。ガラス瓶の中でカラフルな[red]ミックス餅[/red]が淡く光っている。',
+        enterLabel: 'のれんをくぐる',
+        scenes: [
+          '棚には見覚えのない[blue]ラムネ瓶[/blue]がずらりと並び、蓋の奥で小さな星が跳ねている。',
+          'カウンターの奥から、黒猫が片目を閉じて「10円玉を1枚置いていきな」と鳴いた気がする。',
+          'くじ引きの箱に手を伸ばすと、指先にひんやりした紙切れが触れた。',
+          '薄荷（ハッカ）の甘い風が吹き抜け、奥のすだれの向こうに細い廊下が現れた。',
+          '__「当たり」と書かれた木の棒__が、まるでコンパスみたいに出口の方角を指している。'
+        ],
+        lastText: '店の奥に、朝の光がうっすら漏れる引き戸が見えた。ポケットのラムネが小さく鳴る。',
+        lastChoice: '引き戸を開けて外へ出る',
+        bad: '甘いあんず飴の香りに誘われて一口かじると、まぶたが重くなり…そのまま夢の駄菓子屋の店員になってしまった。（BAD END）',
+        end: '朝の澄んだ空気の中へ飛び出した！振り返ると路地裏は消えていたが、掌には温かな**ミックス餅**の包み紙が残っていた。クリア！',
+        nextChoice: (nextId) => `奥の棚へ進む（${nextId}へ）`,
+        sideChoice: (badId) => `怪しい壺の蓋を開ける（${badId}へ）`
+      },
+      {
+        key: 'clock',
+        title: '古い時計塔',
+        start: '霧の立ち込める広場の中央、止まったままの**古い時計塔**の扉が半開きになっている。中から規則正しい__チクタク__という音が響く。',
+        enterLabel: '螺旋階段をのぼる',
+        scenes: [
+          '真鍮（しんちゅう）の歯車が壁一面に噛み合い、油と古い紙の匂いが漂っている。',
+          '踊り場の鏡には、今の自分より少しだけ大人びた姿が映って微笑んだ。',
+          '振り子の影が床に伸びて、まるで渡るべき橋のように道を示している。',
+          '小さな小鳥のカラクリ人形が羽ばたき、鍵のついた小箱を足元に落とした。',
+          '窓の外では星々が逆回転を始め、雲の切れ間から[blue]銀色の月[/blue]が覗いている。'
+        ],
+        lastText: 'ついに最上階の文字盤の裏側へたどり着いた。大きな鐘の紐が目の前に垂れている。',
+        lastChoice: '鐘の紐を思いきり引く',
+        bad: '足元の小さな歯車を踏み外し、時間の渦に巻き込まれてしまった…気づけば同じ階段を永遠に登り続けている。（BAD END）',
+        end: '重厚な鐘の音が街じゅうに響き渡ると、止まっていた時計の針が動き出し、雲間から[red]朝日の光[/red]が差し込んだ！クリア！',
+        nextChoice: (nextId) => `上の階へ進む（${nextId}へ）`,
+        sideChoice: (badId) => `裏側の狭い隙間を覗く（${badId}へ）`
+      },
+      {
+        key: 'horror',
+        title: '深夜の無人駅',
+        start: '終電を乗り過ごして降りた**無人駅**。駅名標の文字は雨で滲んで読めず、ベンチの端に[red]赤い傘[/red]がぽつんと立てかけてある。',
+        enterLabel: '改札の奥へ歩く',
+        scenes: [
+          '蛍光灯がジジッと音を立てて点滅するたび、自分の影がひとつ増えている気がする。',
+          '公衆電話の受話器が外れたまま揺れており、耳を澄ますと誰かの足音だけが聞こえる。',
+          '時刻表の「00:00」の欄に、手書きで__『後ろを振り向くな』__と書き足されていた。',
+          '[blue]冷たい霧[/blue]が足首に絡みつき、線路の向こう側から鈴の音がチリン、と一度だけ鳴った。',
+          '自動販売機の取り出し口に、切符サイズの白いお守りが挟まっているのを見つけた。'
+        ],
+        lastText: '階段を上がった先に、見覚えのある商店街の街灯がぼんやりと浮かんでいる。あと数歩で出られそうだ。',
+        lastChoice: '振り返らずに階段を駆け上がる',
+        bad: '背後の気配に耐えきれず振り向いた瞬間、そこには自分と同じ顔をした「誰か」が立っていた…。（BAD END）',
+        end: '息を切らして階段を駆け上がると、見慣れたコンビニの明かりが目に飛び込んだ！振り返っても駅はどこにもない。**生還クリア！**',
+        nextChoice: (nextId) => `前だけを見て進む（${nextId}へ）`,
+        sideChoice: (badId) => `背後の気配を確かめる（${badId}へ）`
+      },
+      {
+        key: 'comedy',
+        title: '日曜朝の冷蔵庫クエスト',
+        start: '日曜の朝、完璧な目玉焼きを作ろうとしたのに**冷蔵庫に卵がない**！部屋着のまま__徒歩3分のスーパー__を目指す大冒険が始まった。',
+        enterLabel: '玄関のドアを開ける',
+        scenes: [
+          'エレベーターが点検中！階段を駆け下りながら、財布の中に小銭がいくらあるか脳内会議を開く。',
+          'アパートの前で近所の三毛猫に道を塞がれた。カリカリの気配がないと悟ると悠々と去っていく。',
+          '横断歩道の信号が点滅！全力ダッシュするか、余裕の大人ウォークをキメるか迷うところだ。',
+          'スーパーの入り口で特売チラシを発見！「[red]朝市タイムセール・卵1パック98円[/red]」の文字が輝いている。',
+          'カゴを持った瞬間、最後の1パックをめぐって常連のおばあちゃんと熱い視線が交差した。'
+        ],
+        lastText: '無事に卵パックを抱えてレジ前へ到着！あとはお会計を済ませて帰るだけだ。',
+        lastChoice: 'エコバッグを広げてお会計する',
+        bad: '卵を大事に抱えすぎて段差につまずき、帰宅直前でポケットの中のレシートだけが虚しく舞った…。（BAD END）',
+        end: '帰宅してフライパンに卵を割り入れると、完璧な半熟の**黄金の目玉焼き**が完成！最高の休日の朝が始まった。クリア！',
+        nextChoice: (nextId) => `先へ急ぐ（${nextId}へ）`,
+        sideChoice: (badId) => `ガチャガチャに寄り道する（${badId}へ）`
+      },
+      {
+        key: 'fantasy',
+        title: '星屑の森と小さな竜',
+        start: '夜になると葉が[blue]青く光る[/blue]**星屑の森**。苔むした切り株の上で、手のひらサイズの**小さな白竜**がくしゃみをしながら丸くなっている。',
+        enterLabel: 'そっと近づいてみる',
+        scenes: [
+          '白竜は鼻先から小さな[red]火の粉[/red]をぽふっと吹き出し、あなたの袖をちょこんと噛んで引っ張った。',
+          '森の泉に月光が落ち、水面の下に古代の石畳が階段のように浮かび上がる。',
+          'しゃべるフクロウが枝から降りてきて「竜の巣は霧の崖の上じゃ」と羽で方角を示した。',
+          '光るキノコの輪を抜けると、風が急に温かくなり、遠くで優しい竜の咆哮が聞こえた。',
+          '白竜が嬉しそうに宙を舞い、鱗からこぼれた星屑が__道しるべ__のように道を照らす。'
+        ],
+        lastText: '霧の崖の上に、大きな翼を広げた親竜が待っていた。白竜が名残惜しそうにあなたの頬に鼻を寄せる。',
+        lastChoice: '白竜を空へ送り出す',
+        bad: '光る胞子の森で道に迷い、気づけば妖精たちのお茶会に捕まって百年が過ぎてしまった…。（BAD END）',
+        end: '親竜の背に乗った白竜が夜空へ舞い上がり、お礼に**虹色の竜の鱗**を落としていった！冒険クリア！',
+        nextChoice: (nextId) => `星屑の道を辿る（${nextId}へ）`,
+        sideChoice: (badId) => `光るキノコを食べてみる（${badId}へ）`
+      }
+    ],
+    en: [
+      {
+        key: 'dagashi',
+        title: 'Midnight Candy Shop',
+        start: 'Past midnight, you spot a glowing **retro candy shop** down a quiet alley. Colorful [red]mochi[/red] shimmer inside glass jars.',
+        enterLabel: 'Step past the curtain',
+        scenes: [
+          'Rows of vintage [blue]soda bottles[/blue] line the shelf, tiny stars bouncing inside their caps.',
+          'Behind the counter, a black cat winks as if asking for a single copper coin.',
+          'You reach into a raffle box and your fingers brush against a cool paper slip.',
+          'A sweet mint breeze parts the bamboo curtain, revealing a narrow corridor.',
+          'A wooden stick marked __"WINNER"__ points toward the exit like a tiny compass.'
+        ],
+        lastText: 'Ahead stands a sliding door leaking soft morning light. A marble rattles in your pocket.',
+        lastChoice: 'Slide open the door',
+        bad: 'Tempted by sweet apricot candy, your eyelids grow heavy... and you become the shopkeeper forever. (BAD END)',
+        end: 'You step out into crisp morning air! The alley has vanished, leaving a warm **mochi** wrapper in your palm. Clear!',
+        nextChoice: (nextId) => `Head deeper (${nextId})`,
+        sideChoice: (badId) => `Open the strange jar (${badId})`
+      },
+      {
+        key: 'clock',
+        title: 'Old Clocktower',
+        start: 'In the center of a misty square, the door of an **old clocktower** stands ajar. A steady __tick-tock__ echoes inside.',
+        enterLabel: 'Climb the spiral stairs',
+        scenes: [
+          'Brass gears interlock across the walls, smelling of machine oil and old parchment.',
+          'A landing mirror reflects a slightly older version of you, smiling calmly.',
+          'The pendulum shadow stretches across the floor like a narrow bridge.',
+          'A tiny clockwork bird flutters down and drops a small key at your feet.',
+          'Through the window, stars spin backward as a [blue]silver moon[/blue] peeks through clouds.'
+        ],
+        lastText: 'You reach the top chamber behind the giant clock face. A thick bell rope hangs before you.',
+        lastChoice: 'Pull the bell rope',
+        bad: 'You slip on a loose gear and tumble into a time loop, climbing the same stairs forever... (BAD END)',
+        end: 'The deep chime rings across town, the frozen hands start moving, and [red]morning sunlight[/red] breaks through! Clear!',
+        nextChoice: (nextId) => `Climb higher (${nextId})`,
+        sideChoice: (badId) => `Peek behind the gears (${badId})`
+      },
+      {
+        key: 'horror',
+        title: 'Last Train Station',
+        start: 'You stepped off the last train at an **unmanned station**. Rain blurs the sign, and a [red]red umbrella[/red] leans against the bench.',
+        enterLabel: 'Walk toward the gate',
+        scenes: [
+          'Every time the fluorescent light flickers, you feel like you have one shadow too many.',
+          'A payphone receiver dangles off the hook; listening closely, you hear steady footsteps.',
+          'Beside "00:00" on the timetable, someone wrote in pen: __"Do not look back."__',
+          '[blue]Cold mist[/blue] curls around your ankles as a tiny bell rings once across the tracks.',
+          'Inside a vending machine slot, you find a crisp white charm shaped like a ticket.'
+        ],
+        lastText: 'At the top of the stairs glows a familiar streetlamp. Just a few more steps to safety.',
+        lastChoice: 'Run up without looking back',
+        bad: 'Unable to resist, you glance over your shoulder—and see someone wearing your exact face... (BAD END)',
+        end: 'You dash up into the warm glow of a convenience store! Behind you, the station is gone. **Survived!**',
+        nextChoice: (nextId) => `Keep looking forward (${nextId})`,
+        sideChoice: (badId) => `Check behind you (${badId})`
+      },
+      {
+        key: 'comedy',
+        title: 'Sunday Egg Quest',
+        start: 'Sunday morning—ready to fry the perfect egg, only to find **zero eggs in the fridge**! Your epic quest to the __corner market__ begins.',
+        enterLabel: 'Open the front door',
+        scenes: [
+          'Elevator out of order! You bound down the stairs while calculating exact pocket change.',
+          'A calico cat blocks the sidewalk, sniffs for treats, and strolls away unimpressed.',
+          'The crosswalk light blinks! Sprint like a hero or keep a cool Sunday stride?',
+          'At the entrance gleams a flyer: "[red]Morning Flash Sale: 10 Eggs for 98 Yen![/red]"',
+          'You lock eyes with a veteran shopper over the very last carton on the shelf.'
+        ],
+        lastText: 'Carton secured, you reach the checkout counter. Victory is one scan away!',
+        lastChoice: 'Pay and head home',
+        bad: 'Tripping on a curb right outside your door, only your receipt flutters heroically in the wind... (BAD END)',
+        end: 'Back in the kitchen, you crack open a **golden sunny-side-up egg**! Best Sunday morning ever. Clear!',
+        nextChoice: (nextId) => `Hurry onward (${nextId})`,
+        sideChoice: (badId) => `Detour to gachapon (${badId})`
+      },
+      {
+        key: 'fantasy',
+        title: 'Starlight Forest & Tiny Dragon',
+        start: 'In the **Starlight Forest**, leaves glow [blue]soft blue[/blue] at night. Curled on a mossy stump, a palm-sized **white dragon** lets out a tiny sneeze.',
+        enterLabel: 'Step closer quietly',
+        scenes: [
+          'Puffing a harmless [red]spark[/red], the little dragon tugs gently at your sleeve.',
+          'Moonlight touches the forest spring, revealing ancient stone steps beneath the water.',
+          'A talking owl lands nearby: "The dragon nest lies atop the Misty Cliffs."',
+          'Beyond a ring of glowing mushrooms, warm wind carries a gentle distant roar.',
+          'The baby dragon dances in midair, scattering stardust to __light your path__.'
+        ],
+        lastText: 'At the Misty Cliffs awaits a giant parent dragon. The little one nuzzles your cheek goodbye.',
+        lastChoice: 'Send the dragon skyward',
+        bad: 'Lost in a cloud of glowing spores, you get invited to a fairy tea party for a hundred years... (BAD END)',
+        end: 'Soaring into the night sky, the dragon drops a shimmering **rainbow scale** as thanks! Clear!',
+        nextChoice: (nextId) => `Follow the stardust (${nextId})`,
+        sideChoice: (badId) => `Taste a glowing mushroom (${badId})`
+      }
+    ]
+  };
+
+  function padId(n) {
+    return String(n).padStart(3, '0');
+  }
+
+  function formatRichText(raw) {
+    const escaped = escapeHtml(raw || '');
+    return escaped
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/__(.+?)__/g, '<span class="txt-under">$1</span>')
+      .replace(/\[red\](.+?)\[\/red\]/g, '<span class="txt-red">$1</span>')
+      .replace(/\[blue\](.+?)\[\/blue\]/g, '<span class="txt-blue">$1</span>')
+      .replace(/\[blk\](.+?)\[\/blk\]/g, '<span class="txt-blink">$1</span>')
+      .replace(/\[mq\](.+?)\[\/mq\]/g, '<span class="txt-marquee"><span>$1</span></span>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function applyI18n() {
+    const dict = I18N[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (typeof dict[key] === 'string') el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const key = el.getAttribute('data-i18n-ph');
+      if (typeof dict[key] === 'string') el.placeholder = dict[key];
+    });
+    document.getElementById('btn-lang').textContent = dict.langToggle;
+    document.getElementById('btn-font').textContent = fontMode === 'gothic' ? dict.fontGothic : dict.fontMincho;
+    if (cards.length > 0) renderBoard();
+  }
+
+  function clearCustomVars() {
+    const keys = ['--bg','--surface','--surface-sub','--text','--text-muted','--accent','--accent-text','--border','--bad','--end','--glass','--mochi-0','--mochi-1','--mochi-2','--mochi-3'];
+    keys.forEach(k => document.documentElement.style.removeProperty(k));
+  }
+
+  function applyRandomPalette(hue) {
+    const h = hue;
+    const h2 = (h + 45) % 360;
+    const h3 = (h + 190) % 360;
+
+    const palette = isDark ? {
+      '--bg': `hsl(${h}, 28%, 13%)`,
+      '--surface': `hsl(${h}, 24%, 19%)`,
+      '--surface-sub': `hsl(${h}, 22%, 25%)`,
+      '--text': `hsl(${h}, 30%, 94%)`,
+      '--text-muted': `hsl(${h}, 18%, 70%)`,
+      '--accent': `hsl(${h2}, 82%, 64%)`,
+      '--accent-text': `#18181b`,
+      '--border': `hsl(${h}, 25%, 33%)`,
+      '--bad': `hsl(${h3}, 70%, 62%)`,
+      '--end': `hsl(${h2}, 88%, 68%)`,
+      '--glass': `hsla(${h}, 28%, 13%, 0.78)`,
+      '--mochi-0': `hsl(${h}, 26%, 21%)`,
+      '--mochi-1': `hsl(${h2}, 26%, 21%)`,
+      '--mochi-2': `hsl(${h3}, 24%, 21%)`,
+      '--mochi-3': `hsl(${(h+110)%360}, 24%, 21%)`
+    } : {
+      '--bg': `hsl(${h}, 65%, 95%)`,
+      '--surface': `#ffffff`,
+      '--surface-sub': `hsl(${h}, 55%, 90%)`,
+      '--text': `hsl(${h}, 35%, 22%)`,
+      '--text-muted': `hsl(${h}, 20%, 48%)`,
+      '--accent': `hsl(${h2}, 75%, 54%)`,
+      '--accent-text': `#ffffff`,
+      '--border': `hsl(${h}, 45%, 80%)`,
+      '--bad': `hsl(${h3}, 62%, 52%)`,
+      '--end': `hsl(${h2}, 80%, 45%)`,
+      '--glass': `hsla(${h}, 65%, 95%, 0.76)`,
+      '--mochi-0': `hsl(${h}, 80%, 96%)`,
+      '--mochi-1': `hsl(${h2}, 80%, 96%)`,
+      '--mochi-2': `hsl(${h3}, 75%, 96%)`,
+      '--mochi-3': `hsl(${(h+120)%360}, 75%, 96%)`
+    };
+
+    Object.entries(palette).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+    document.getElementById('btn-theme').innerHTML = `<span class="capsule-dot" style="background:hsl(${h2},75%,54%);"></span><span class="capsule-dot" style="background:hsl(${h3},70%,60%);"></span>`;
+  }
+
+  function applyThemeState() {
+    document.body.classList.toggle('dark-mode', isDark);
+    document.getElementById('btn-dark').textContent = isDark ? '☀️' : '🌙';
+
+    if (themeMode === 'random' && randomHue !== null) {
+      document.body.classList.remove('theme-yumekawa');
+      applyRandomPalette(randomHue);
+    } else {
+      clearCustomVars();
+      if (themeMode === 'yumekawa') {
+        document.body.classList.add('theme-yumekawa');
+        document.getElementById('btn-theme').innerHTML = '<span class="capsule-dot c-yume-a"></span><span class="capsule-dot c-yume-b"></span>';
+      } else {
+        document.body.classList.remove('theme-yumekawa');
+        document.getElementById('btn-theme').innerHTML = '<span class="capsule-dot c-mono-a"></span><span class="capsule-dot c-mono-b"></span>';
+      }
+    }
+  }
+
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    randomHue = null;
+    themeMode = themeMode === 'yumekawa' ? 'mono' : 'yumekawa';
+    applyThemeState();
+  });
+
+  document.getElementById('btn-bulb').addEventListener('click', () => {
+    themeMode = 'random';
+    randomHue = Math.floor(Math.random() * 360);
+    applyThemeState();
+    showRobo(lang === 'ja' ? '💡 ピコーン！ランダムカラーになったよ！' : '💡 Ping! Random color applied!');
+  });
+
+  document.getElementById('btn-dark').addEventListener('click', () => {
+    isDark = !isDark;
+    applyThemeState();
+  });
+
+  document.getElementById('btn-font').addEventListener('click', () => {
+    fontMode = fontMode === 'gothic' ? 'mincho' : 'gothic';
+    document.body.classList.toggle('font-mincho', fontMode === 'mincho');
+    applyI18n();
+  });
+
+  document.getElementById('btn-lang').addEventListener('click', () => {
+    lang = lang === 'ja' ? 'en' : 'ja';
+    applyI18n();
+  });
+
+  const editNumBadge = document.getElementById('edit-num');
+  const decoBar = document.getElementById('deco-bar');
+  let secretTapCount = 0;
+  let secretTapTimer = null;
+
+  editNumBadge.addEventListener('click', () => {
+    secretTapCount++;
+    clearTimeout(secretTapTimer);
+    if (secretTapCount >= 3) {
+      secretTapCount = 0;
+      decoBar.classList.toggle('unlocked');
+    } else {
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 550);
+    }
+  });
+
+  document.querySelectorAll('.deco-chip[data-deco]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const type = btn.dataset.deco;
+      const ta = document.getElementById('edit-text');
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      const selected = ta.value.slice(start, end);
+
+      let openTag = '**';
+      let closeTag = '**';
+      if (type === 'red') { openTag = '[red]'; closeTag = '[/red]'; }
+      else if (type === 'blue') { openTag = '[blue]'; closeTag = '[/blue]'; }
+      else if (type === 'under') { openTag = '__'; closeTag = '__'; }
+      else if (type === 'blink') { openTag = '[blk]'; closeTag = '[/blk]'; }
+      else if (type === 'marquee') { openTag = '[mq]'; closeTag = '[/mq]'; }
+
+      const wrapped = `${openTag}${selected}${closeTag}`;
+      ta.value = ta.value.slice(0, start) + wrapped + ta.value.slice(end);
+      ta.focus();
+      const cursorPos = selected ? start + wrapped.length : start + openTag.length;
+      ta.setSelectionRange(cursorPos, cursorPos);
+    });
+  });
+
+  document.getElementById('btn-clear-deco').addEventListener('click', (e) => {
+    e.preventDefault();
+    const ta = document.getElementById('edit-text');
+    const start = ta.selectionStart ?? 0;
+    const end = ta.selectionEnd ?? 0;
+
+    function stripTags(str) {
+      return str
+        .replace(/\*\*(.+?)\*\*/g, '$1')
+        .replace(/__(.+?)__/g, '$1')
+        .replace(/\[red\](.+?)\[\/red\]/g, '$1')
+        .replace(/\[blue\](.+?)\[\/blue\]/g, '$1')
+        .replace(/\[blk\](.+?)\[\/blk\]/g, '$1')
+        .replace(/\[mq\](.+?)\[\/mq\]/g, '$1')
+        .replace(/(\*\*|__|\[\/*(?:red|blue|blk|mq)\])/g, '');
+    }
+
+    if (start !== end) {
+      const cleaned = stripTags(ta.value.slice(start, end));
+      ta.value = ta.value.slice(0, start) + cleaned + ta.value.slice(end);
+      ta.focus();
+      ta.setSelectionRange(start, start + cleaned.length);
+    } else {
+      ta.value = stripTags(ta.value);
+      ta.focus();
+    }
+  });
+
+  function attachVoiceInput(micBtn, textarea, wrapEl, hintEl) {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isRecording = false;
+    let pressTimer = null;
+    let isLongPress = false;
+
+    function stopRec() {
+      if (!isRecording) return;
+      isRecording = false;
+      micBtn.classList.remove('recording');
+      wrapEl.classList.remove('recording');
+      hintEl.textContent = '';
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+    }
+
+    function startRec() {
+      if (!SpeechRec) {
+        hintEl.textContent = I18N[lang].voiceUnsupported;
+        return;
+      }
+      if (isRecording) {
+        stopRec();
+        return;
+      }
+      try {
+        recognition = new SpeechRec();
+        recognition.lang = lang === 'ja' ? 'ja-JP' : 'en-US';
+        recognition.interimResults = false;
+        recognition.continuous = false;
+
+        recognition.onstart = () => {
+          isRecording = true;
+          micBtn.classList.add('recording');
+          wrapEl.classList.add('recording');
+          hintEl.textContent = I18N[lang].voiceListening;
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          const space = textarea.value && !textarea.value.endsWith('\n') ? '\n' : '';
+          textarea.value += space + transcript;
+          textarea.dispatchEvent(new Event('input'));
+        };
+
+        recognition.onerror = () => {
+          hintEl.textContent = I18N[lang].voiceUnsupported;
+          stopRec();
+        };
+
+        recognition.onend = () => stopRec();
+        recognition.start();
+      } catch (e) {
+        hintEl.textContent = I18N[lang].voiceUnsupported;
+      }
+    }
+
+    micBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      isLongPress = false;
+      pressTimer = setTimeout(() => {
+        isLongPress = true;
+        if (!isRecording) startRec();
+      }, 280);
+    });
+
+    micBtn.addEventListener('pointerup', (e) => {
+      e.preventDefault();
+      clearTimeout(pressTimer);
+      if (isLongPress) stopRec();
+      else if (isRecording) stopRec();
+      else startRec();
+    });
+
+    micBtn.addEventListener('pointercancel', () => {
+      clearTimeout(pressTimer);
+      stopRec();
+    });
+  }
+
+  attachVoiceInput(
+    document.getElementById('fuwan-mic'),
+    document.getElementById('fuwan-text'),
+    document.getElementById('fuwan-wrap'),
+    document.getElementById('fuwan-voice-hint')
+  );
+
+  attachVoiceInput(
+    document.getElementById('edit-mic'),
+    document.getElementById('edit-text'),
+    document.getElementById('edit-wrap'),
+    document.getElementById('edit-voice-hint')
+  );
+
+  document.getElementById('btn-from-zero').addEventListener('click', () => {
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('workspace').classList.add('active');
+    document.getElementById('fuwan-stage').style.display = 'flex';
+    document.getElementById('board-wrapper').style.display = 'none';
+    document.getElementById('fuwan-text').value = '';
+  });
+
+  document.getElementById('btn-fuwan-to-999').addEventListener('click', () => {
+    const firstText = document.getElementById('fuwan-text').value.trim() || (lang === 'ja' ? '不思議な扉の前に立っている。' : 'You stand before a mysterious door.');
+    cards = [
+      {
+        id: '000',
+        text: firstText,
+        isBad: false,
+        choices: [{ label: lang === 'ja' ? '扉を開けて進む' : 'Open the door', to: '001' }]
+      }
+    ];
+    for (let i = 1; i <= 9; i++) {
+      cards.push({
+        id: padId(i),
+        text: i === 1 ? (lang === 'ja' ? '廊下が二つに分かれている。' : 'The hallway splits in two.') : '',
+        isBad: false,
+        choices: i === 1 ? [{ label: lang === 'ja' ? 'ゴールへ向かう' : 'Head to goal', to: '999' }] : []
+      });
+    }
+    cards.push({
+      id: '999',
+      text: lang === 'ja' ? 'おめでとう！無事に物語のゴールへたどり着いた！' : 'Congratulations! You reached the end!',
+      isBad: false,
+      choices: []
+    });
+
+    document.getElementById('fuwan-stage').style.display = 'none';
+    document.getElementById('board-wrapper').style.display = 'flex';
+    renderBoard();
+  });
+
+  document.getElementById('btn-from-sample').addEventListener('click', () => {
+    document.getElementById('sample-picker').classList.toggle('show');
+  });
+
+  document.querySelectorAll('.genre-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.genre-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      selectedGenre = chip.dataset.genre;
+    });
+  });
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function loadSampleScenario(totalMiddleCount, forceRandomGenre = false) {
+    const isEn = lang === 'en';
+    const pool = SAMPLE_THEMES[lang];
+    let candidates = pool;
+    if (!forceRandomGenre && selectedGenre !== 'all') {
+      candidates = pool.filter(item => item.key === selectedGenre);
+    }
+    const t = candidates[Math.floor(Math.random() * candidates.length)];
+    const shuffledScenes = shuffleArray(t.scenes);
+
+    const generated = [];
+    generated.push({
+      id: '000',
+      text: t.start,
+      isBad: false,
+      choices: [{ label: t.enterLabel, to: '001' }]
+    });
+
+    const badIndex = Math.max(3, Math.floor(totalMiddleCount * 0.6));
+
+    for (let i = 1; i <= totalMiddleCount; i++) {
+      const id = padId(i);
+      const isLast = i === totalMiddleCount;
+      const isBadNode = i === badIndex;
+
+      if (isBadNode) {
+        generated.push({ id, text: t.bad, isBad: true, choices: [] });
+      } else if (isLast) {
+        generated.push({
+          id,
+          text: t.lastText,
+          isBad: false,
+          choices: [{ label: t.lastChoice, to: '999' }]
+        });
+      } else {
+        const sceneText = shuffledScenes[(i - 1) % shuffledScenes.length];
+        const nextSafe = (i + 1 === badIndex) ? padId(i + 2) : padId(i + 1);
+        const choices = [{ label: t.nextChoice(nextSafe), to: nextSafe }];
+
+        if (i === badIndex - 1) {
+          choices.push({ label: t.sideChoice(padId(badIndex)), to: padId(badIndex) });
+        }
+        if (i === 2 && totalMiddleCount >= 12) {
+          const skipId = padId(4);
+          choices.push({
+            label: isEn ? `Take a shortcut (${skipId})` : `近道を見つける（${skipId}へ）`,
+            to: skipId
+          });
+        }
+
+        generated.push({
+          id,
+          text: sceneText,
+          isBad: false,
+          choices
+        });
+      }
+    }
+
+    generated.push({ id: '999', text: t.end, isBad: false, choices: [] });
+    cards = generated;
+    clearCheckFocus();
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('workspace').classList.add('active');
+    document.getElementById('fuwan-stage').style.display = 'none';
+    document.getElementById('board-wrapper').style.display = 'flex';
+    renderBoard();
+  }
+
+  document.querySelectorAll('.sample-pill').forEach(btn => {
+    btn.addEventListener('click', () => loadSampleScenario(Number(btn.dataset.len), false));
+  });
+
+  document.getElementById('btn-shuffle-sample').addEventListener('click', () => {
+    const lens = [9, 12, 17];
+    loadSampleScenario(lens[Math.floor(Math.random() * lens.length)], true);
+  });
+
+  document.getElementById('btn-board-shuffle').addEventListener('click', () => {
+    const lens = [9, 12, 17];
+    const nextLen = lens[Math.floor(Math.random() * lens.length)];
+    loadSampleScenario(nextLen, true);
+  });
+
+  document.getElementById('btn-back-start').addEventListener('click', () => {
+    document.getElementById('workspace').classList.remove('active');
+    document.getElementById('start-screen').style.display = 'flex';
+    clearCheckFocus();
+  });
+
+  function createCardElement(card, idx) {
+    const div = document.createElement('div');
+    const colorClass = `c${idx % 4}`;
+    const isEnd = card.id === '999';
+    const isEmpty = !card.text.trim() && !isEnd;
+
+    div.className = `mochi-card ${colorClass} ${isEmpty ? 'is-empty' : ''} ${card.isBad ? 'is-bad' : ''} ${isEnd ? 'is-end' : ''}`;
+    div.dataset.id = card.id;
+
+    if (isEnd) {
+      div.innerHTML = `
+        <div class="card-head" style="justify-content:center;gap:6px;">
+          <span class="card-num">999 END</span>
+        </div>
+        <div class="card-preview">${formatRichText(card.text || 'END')}</div>
+        <button type="button" class="pill-action primary" id="btn-test-play" style="margin-top:6px;width:100%;font-size:0.8rem;">
+          ${I18N[lang].playBtn999}
+        </button>
+      `;
+      div.addEventListener('click', (e) => {
+        if (e.target.id === 'btn-test-play') {
+          e.stopPropagation();
+          runLinkCheckerAndPlay();
+        } else {
+          openEditor(card.id);
+        }
+      });
+    } else {
+      const miniLinks = card.choices.map((ch, cIdx) => {
+        const col = LINE_COLORS[(idx + cIdx) % LINE_COLORS.length];
+        return `<span class="mini-dot" style="background:${col};">→${ch.to || '?'}</span>`;
+      }).join('');
+
+      div.innerHTML = `
+        <div class="card-head">
+          <span class="card-num">${card.id}</span>
+          ${card.isBad ? '<span class="card-tag">BAD</span>' : ''}
+        </div>
+        <div class="card-preview">${card.text.trim() ? formatRichText(card.text) : I18N[lang].emptyCardLabel}</div>
+        <div class="card-links-mini">${miniLinks}</div>
+      `;
+      div.addEventListener('click', () => openEditor(card.id));
+    }
+    return div;
+  }
+
+  function renderBoard() {
+    const slot000 = document.getElementById('slot-000');
+    const grid = document.getElementById('tenkey-grid');
+    const slot999 = document.getElementById('slot-999');
+    slot000.innerHTML = '';
+    grid.innerHTML = '';
+    slot999.innerHTML = '';
+
+    cards.forEach((card, idx) => {
+      const el = createCardElement(card, idx);
+      if (card.id === '000') slot000.appendChild(el);
+      else if (card.id === '999') slot999.appendChild(el);
+      else grid.appendChild(el);
+    });
+
+    requestAnimationFrame(drawLinkLines);
+  }
+
+  function drawLinkLines() {
+    const wrapper = document.getElementById('board-wrapper');
+    const svg = document.getElementById('link-svg');
+    if (!wrapper || wrapper.style.display === 'none') return;
+
+    const wRect = wrapper.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${wRect.width} ${wRect.height}`);
+    svg.innerHTML = '';
+
+    cards.forEach((card, idx) => {
+      const fromEl = wrapper.querySelector(`.mochi-card[data-id="${card.id}"]`);
+      if (!fromEl) return;
+      const fRect = fromEl.getBoundingClientRect();
+      const x1 = fRect.left - wRect.left + fRect.width / 2;
+      const y1 = fRect.top - wRect.top + fRect.height / 2;
+
+      card.choices.forEach((ch, cIdx) => {
+        if (!ch.to) return;
+        const toEl = wrapper.querySelector(`.mochi-card[data-id="${ch.to}"]`);
+        if (!toEl) return;
+        const tRect = toEl.getBoundingClientRect();
+        const x2 = tRect.left - wRect.left + tRect.width / 2;
+        const y2 = tRect.top - wRect.top + tRect.height / 2;
+
+        const color = LINE_COLORS[(idx + cIdx) % LINE_COLORS.length];
+        const cx = (x1 + x2) / 2 + (cIdx % 2 === 0 ? 18 : -18);
+        const cy = (y1 + y2) / 2;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', color);
+        path.setAttribute('stroke-width', '2.5');
+        path.setAttribute('stroke-opacity', '0.55');
+        path.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(path);
+      });
+    });
+  }
+
+  window.addEventListener('resize', drawLinkLines);
+
+  document.getElementById('btn-add-card').addEventListener('click', () => {
+    const midCards = cards.filter(c => c.id !== '000' && c.id !== '999');
+    const nextNum = midCards.length + 1;
+    if (nextNum >= 999) return;
+    const newCard = { id: padId(nextNum), text: '', isBad: false, choices: [] };
+    const endIdx = cards.findIndex(c => c.id === '999');
+    cards.splice(endIdx, 0, newCard);
+    clearCheckFocus();
+    renderBoard();
+  });
+
+  function openEditor(id) {
+    clearCheckFocus();
+    editingId = id;
+    secretTapCount = 0;
+    decoBar.classList.remove('unlocked');
+    const card = cards.find(c => c.id === id);
+    if (!card) return;
+
+    document.getElementById('edit-num').textContent = card.id;
+    document.getElementById('edit-text').value = card.text;
+    document.getElementById('edit-bad-end').checked = card.isBad;
+
+    const isFixed = id === '000' || id === '999';
+    document.getElementById('bad-end-toggle-wrap').style.display = isFixed ? 'none' : 'flex';
+    document.getElementById('choices-section').style.display = (id === '999' || card.isBad) ? 'none' : 'flex';
+
+    renderChoicesEditor(card);
+    document.getElementById('editor-overlay').classList.add('open');
+  }
+
+  function renderChoicesEditor(card) {
+    const list = document.getElementById('choices-list');
+    list.innerHTML = '';
+    const targetOptions = cards.filter(c => c.id !== card.id).map(c => c.id);
+
+    card.choices.forEach((ch, idx) => {
+      const row = document.createElement('div');
+      row.className = 'choice-row';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'choice-label-input';
+      input.placeholder = I18N[lang].choicePlaceholder;
+      input.value = ch.label;
+      input.addEventListener('input', () => { ch.label = input.value; });
+
+      const sel = document.createElement('select');
+      sel.className = 'choice-target-select';
+      const emptyOpt = document.createElement('option');
+      emptyOpt.value = '';
+      emptyOpt.textContent = '--';
+      sel.appendChild(emptyOpt);
+
+      targetOptions.forEach(tid => {
+        const opt = document.createElement('option');
+        opt.value = tid;
+        opt.textContent = tid === '999' ? '999(END)' : tid;
+        if (ch.to === tid) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', () => { ch.to = sel.value; });
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del-choice-btn';
+      del.textContent = '×';
+      del.addEventListener('click', () => {
+        card.choices.splice(idx, 1);
+        renderChoicesEditor(card);
+      });
+
+      row.append(input, sel, del);
+      list.appendChild(row);
+    });
+  }
+
+  document.getElementById('edit-bad-end').addEventListener('change', (e) => {
+    const card = cards.find(c => c.id === editingId);
+    if (!card) return;
+    card.isBad = e.target.checked;
+    document.getElementById('choices-section').style.display = card.isBad ? 'none' : 'flex';
+  });
+
+  document.getElementById('btn-add-choice').addEventListener('click', () => {
+    const card = cards.find(c => c.id === editingId);
+    if (!card) return;
+    card.choices.push({ label: '', to: '999' });
+    renderChoicesEditor(card);
+  });
+
+  function closeEditor() {
+    if (editingId) {
+      const card = cards.find(c => c.id === editingId);
+      if (card) card.text = document.getElementById('edit-text').value;
+    }
+    editingId = null;
+    decoBar.classList.remove('unlocked');
+    document.getElementById('editor-overlay').classList.remove('open');
+    renderBoard();
+  }
+
+  document.getElementById('btn-done-edit').addEventListener('click', closeEditor);
+  document.getElementById('btn-close-editor').addEventListener('click', closeEditor);
+
+  function clearCheckFocus() {
+    const wrapper = document.getElementById('board-wrapper');
+    wrapper.classList.remove('checking-mode');
+    wrapper.querySelectorAll('.mochi-card').forEach(el => {
+      el.classList.remove('ok-card', 'ng-card');
+    });
+  }
+
+  function highlightNgCard(ngId, message) {
+    const wrapper = document.getElementById('board-wrapper');
+    wrapper.classList.add('checking-mode');
+    wrapper.querySelectorAll('.mochi-card').forEach(el => {
+      if (el.dataset.id === ngId) {
+        el.classList.add('ng-card');
+        el.classList.remove('ok-card');
+      } else {
+        el.classList.add('ok-card');
+        el.classList.remove('ng-card');
+      }
+    });
+    showRobo(message);
+  }
+
+  function runLinkCheckerAndPlay() {
+    const dict = I18N[lang];
+    const activeCards = cards.filter(c => c.id === '000' || c.id === '999' || c.text.trim() !== '' || c.choices.length > 0);
+
+    const c000 = cards.find(c => c.id === '000');
+    if (!c000.text.trim()) {
+      highlightNgCard('000', dict.roboEmpty('000'));
+      return;
+    }
+
+    for (const c of activeCards) {
+      if (c.id === '999' || c.isBad) continue;
+      if (c.choices.length === 0 || c.choices.some(ch => !ch.to)) {
+        highlightNgCard(c.id, dict.roboNoTarget(c.id));
+        return;
+      }
+    }
+
+    const visited = new Set();
+    const queue = ['000'];
+    while (queue.length > 0) {
+      const curr = queue.shift();
+      if (visited.has(curr)) continue;
+      visited.add(curr);
+      const node = cards.find(c => c.id === curr);
+      if (node && !node.isBad) {
+        node.choices.forEach(ch => { if (ch.to) queue.push(ch.to); });
+      }
+    }
+
+    for (const c of activeCards) {
+      if (!visited.has(c.id) && c.id !== '999') {
+        highlightNgCard(c.id, dict.roboOrphan(c.id));
+        return;
+      }
+    }
+
+    if (!visited.has('999')) {
+      highlightNgCard('999', dict.roboNo999);
+      return;
+    }
+
+    clearCheckFocus();
+    openPlayModal();
+  }
+
+  function spawnConfetti() {
+    const layer = document.getElementById('confetti-layer');
+    layer.innerHTML = '';
+    const colors = ['#ff6b8b', '#ffd43b', '#69db7c', '#74c0fc', '#b197fc', '#ffa94d'];
+    for (let i = 0; i < 28; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      const left = Math.random() * 94;
+      const delay = (Math.random() * 0.65).toFixed(2);
+      const duration = (1.6 + Math.random() * 1.1).toFixed(2);
+      const w = 6 + Math.floor(Math.random() * 5);
+      const h = 8 + Math.floor(Math.random() * 6);
+      piece.style.left = `${left}%`;
+      piece.style.width = `${w}px`;
+      piece.style.height = `${h}px`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = `${delay}s`;
+      piece.style.animationDuration = `${duration}s`;
+      layer.appendChild(piece);
+    }
+  }
+
+  function clearConfetti() {
+    document.getElementById('confetti-layer').innerHTML = '';
+  }
+
+  function openPlayModal() {
+    clearConfetti();
+    document.getElementById('play-modal').classList.add('open');
+    renderPlayStep('000', false);
+  }
+
+  function renderPlayStep(id, withSlide = true) {
+    const card = cards.find(c => c.id === id);
+    if (!card) return;
+
+    const playBox = document.getElementById('play-box');
+    const stage = document.getElementById('play-stage-anim');
+    const isBadNow = id !== '999' && Boolean(card.isBad);
+
+    playBox.classList.toggle('is-bad', isBadNow);
+
+    stage.classList.remove('sliding', 'bad-shake');
+    if (withSlide) {
+      void stage.offsetWidth;
+      stage.classList.add(isBadNow ? 'bad-shake' : 'sliding');
+    }
+
+    document.getElementById('play-badge').textContent =
+      id === '999' ? '🎉 999 - END' : (isBadNow ? `☠ ${id} - BAD END` : id);
+    document.getElementById('play-story-text').innerHTML = formatRichText(card.text || '');
+
+    if (id === '999') {
+      spawnConfetti();
+    } else {
+      clearConfetti();
+    }
+
+    const box = document.getElementById('play-choices');
+    box.innerHTML = '';
+
+    if (id === '999' || isBadNow || card.choices.length === 0) {
+      const retry = document.createElement('button');
+      retry.className = 'play-choice-btn';
+      retry.textContent = isBadNow ? I18N[lang].badRestartBtn : I18N[lang].restartBtn;
+      retry.addEventListener('click', () => renderPlayStep('000', true));
+      box.appendChild(retry);
+    } else {
+      card.choices.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'play-choice-btn';
+        btn.textContent = ch.label || (lang === 'ja' ? `→ ${ch.to} へ進む` : `→ Go to ${ch.to}`);
+        btn.addEventListener('click', () => renderPlayStep(ch.to, true));
+        box.appendChild(btn);
+      });
+    }
+  }
+
+  document.getElementById('btn-close-play').addEventListener('click', () => {
+    clearConfetti();
+    document.getElementById('play-box').classList.remove('is-bad');
+    document.getElementById('play-modal').classList.remove('open');
+  });
+
+  document.getElementById('btn-download-html').addEventListener('click', () => {
+    const activeData = {};
+    cards.forEach(c => {
+      activeData[c.id] = { text: c.text, isBad: c.isBad, choices: c.choices };
+    });
+
+    const cs = getComputedStyle(document.body);
+    const bg = cs.getPropertyValue('--bg').trim();
+    const surface = cs.getPropertyValue('--surface').trim();
+    const textCol = cs.getPropertyValue('--text').trim();
+    const accent = cs.getPropertyValue('--accent').trim();
+    const fontFam = cs.getPropertyValue('--font-main').trim();
+    const sigEncoded = "UG93ZXJlZCBieSAwdG85IEdhbWVib29rIE1ha2VyIC8gbWlwb24gKE9NSUdSVS1DSUUgLyBNZWx0aW5nIEdhYU1lZSk=";
+
+    const exportHtml = `<!DOCTYPE html>
+<!--
+====================================================================================================================
+かんたんゲームブック作成ツール ゼロtoナイン for モバイル | EASY GAMEBOOK MAKER 0 ≫ 9 for mobile
+Copyright (c) 2026 みぽん (OMIGRU-CIE / Melting GaaMee)
+
+【ご利用にあたって（制作者より） / Terms of Use (From the Creator)】
+1. カスタマイズについて / Customization
+ご自身の執筆や制作のしやすさに合わせて、コードを自由に改変・調整して使っていただけます。
+改造・改変される際は、制作者名「みぽん」およびサークル名「OMIGRU-CIE / Melting GaaMee」の表記は
+なるべく消さずに残してください（ご自身の署名やクレジットとの併記はOKです）。
+You are free to modify and customize this code to suit your writing and creation style.
+When modifying or customizing, please keep the creator name "みぽん" and circle name
+"OMIGRU-CIE / Melting GaaMee" whenever possible (co-crediting your own name/signature is OK).
+
+2. 再配布・転売について / Redistribution & Resale
+本ツール（および改変したツール本体ファイル）の再配布、転売、第三者への共有・譲渡はご遠慮ください。
+Redistribution, resale, or sharing/transferring this tool (or modified tool files) to third parties is prohibited.
+
+3. 制作された作品について / Created Works
+本ツールで作った・整えたゲームブック作品の公開や配布、販売は自由です。ぜひご自身の作品としてお楽しみください。
+You are free to publish, distribute, and sell gamebook works created or edited with this tool.
+====================================================================================================================
+-->
+<html lang="${lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Gamebook - 0to9</title>
+<style>
+  :root{--bg:${bg};--surface:${surface};--text:${textCol};--accent:${accent};--r:#e03131;--b:#1971c2;}
+  body.dark{--bg:#151519;--surface:#1e1e24;--text:#f2f2f7;--accent:#d4d4dc;--r:#ff6b6b;--b:#4dabf7;}
+  body{margin:0;padding:20px;background:var(--bg);color:var(--text);font-family:${fontFam};display:flex;justify-content:center;min-height:100vh;transition:background .35s,color .35s;}
+  .r{color:var(--r);font-weight:700;}.b{color:var(--b);font-weight:700;}.u{text-decoration:underline;text-underline-offset:3px;}
+  .mq{display:inline-block;max-width:100%;overflow:hidden;vertical-align:bottom;white-space:nowrap;}
+  .mq>span{display:inline-block;padding-left:100%;animation:mqS 6.5s linear infinite;}
+  @keyframes mqS{0%{transform:translateX(0%);}100%{transform:translateX(-200%);}}
+  .blk{display:inline-block;animation:blkP 1.05s steps(2,start) infinite;}
+  @keyframes blkP{0%,100%{opacity:1;}50%{opacity:.18;}}
+  .book{position:relative;overflow:hidden;width:100%;max-width:480px;background:var(--surface);color:var(--text);border:2px solid transparent;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;flex-direction:column;gap:18px;transition:background .35s,color .35s,border-color .35s,box-shadow .35s;}
+  .book.is-bad,body.dark .book.is-bad{background:#171215;color:#d8ced5;border-color:#8b2635;box-shadow:0 16px 40px rgba(0,0,0,0.65);}
+  .book.is-bad .txt{background:rgba(255,255,255,0.04);color:#cfc4cc;border-radius:14px;padding:12px 14px;}
+  .top-row{display:flex;justify-content:space-between;align-items:center;z-index:2;}
+  .num{font-size:0.8rem;font-weight:800;opacity:0.75;padding:3px 9px;border-radius:999px;}
+  .num.is-bad{background:#4a151e;color:#ff9aa8;opacity:1;letter-spacing:0.05em;}
+  .mode-btn{border:1px solid rgba(128,128,128,0.35);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font-size:0.8rem;cursor:pointer;}
+  .stage{display:flex;flex-direction:column;gap:14px;z-index:2;}
+  @keyframes pageSlide{0%{opacity:0;transform:translateX(18px);}100%{opacity:1;transform:translateX(0);}}
+  .stage.slide{animation:pageSlide .26s ease-out;}
+  @keyframes badShake{0%,100%{transform:translateX(0);}20%{transform:translateX(-5px);}40%{transform:translateX(5px);}60%{transform:translateX(-3px);}80%{transform:translateX(3px);}}
+  .stage.bad-shake{animation:badShake .4s ease-in-out;}
+  .txt{font-size:1rem;line-height:1.85;min-height:130px;}
+  .btns{display:flex;flex-direction:column;gap:10px;}
+  button.ch-btn{padding:14px 16px;border-radius:14px;border:1.5px solid var(--accent);background:transparent;color:inherit;font-family:inherit;font-size:0.92rem;font-weight:700;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s;}
+  button.ch-btn:active{background:var(--accent);color:var(--bg);}
+  .book.is-bad button.ch-btn{border-color:#8b2635;background:rgba(139,38,53,0.18);color:#f0e6ec;}
+  .book.is-bad button.ch-btn:active{background:#8b2635;color:#fff;}
+  .cf-box{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:10;}
+  .cf{position:absolute;top:-12px;border-radius:2px;animation:cfDown linear forwards;}
+  @keyframes cfDown{0%{transform:translateY(-10px) rotate(0deg);opacity:.95;}100%{transform:translateY(380px) rotate(320deg);opacity:0;}}
+  #_0x9f2a{margin-top:auto;padding-top:16px;font-size:0.68rem;opacity:0.5;text-align:center;z-index:2;}
+</style>
+</head>
+<body class="${isDark ? 'dark' : ''}">
+<div class="book" id="book-box">
+  <div class="cf-box" id="cf-box"></div>
+  <div class="top-row">
+    <div class="num" id="p-num">000</div>
+    <button type="button" class="mode-btn" id="m-btn">${isDark ? '☀️' : '🌙'}</button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="txt" id="p-txt"></div>
+    <div class="btns" id="p-btns"></div>
+  </div>
+  <footer id="_0x9f2a" data-sig="${sigEncoded}"></footer>
+</div>
+<script>
+const _D=${JSON.stringify(activeData)};
+function _esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function _fmt(s){return _esc(s).replace(/\\*\\*(.+?)\\*\\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<span class="u">$1</span>').replace(/\\[red\\](.+?)\\[\\/red\\]/g,'<span class="r">$1</span>').replace(/\\[blue\\](.+?)\\[\\/blue\\]/g,'<span class="b">$1</span>').replace(/\\[blk\\](.+?)\\[\\/blk\\]/g,'<span class="blk">$1</span>').replace(/\\[mq\\](.+?)\\[\\/mq\\]/g,'<span class="mq"><span>$1</span></span>').replace(/\\n/g,'<br>');}
+function _boom(){
+  const box=document.getElementById('cf-box');box.innerHTML='';
+  const cols=['#ff6b8b','#ffd43b','#69db7c','#74c0fc','#b197fc'];
+  for(let i=0;i<24;i++){
+    const el=document.createElement('i');el.className='cf';
+    el.style.left=(Math.random()*94)+'%';
+    el.style.width=(6+Math.random()*4)+'px';
+    el.style.height=(8+Math.random()*5)+'px';
+    el.style.background=cols[i%cols.length];
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    el.style.animationDuration=(1.5+Math.random()*1)+'s';
+    box.appendChild(el);
+  }
+}
+function _go(k,anim){
+  const n=_D[k];if(!n)return;
+  const book=document.getElementById('book-box');
+  const numEl=document.getElementById('p-num');
+  const st=document.getElementById('stage');
+  const badNow=k!=='999'&&Boolean(n.isBad);
+
+  book.classList.toggle('is-bad',badNow);
+  numEl.classList.toggle('is-bad',badNow);
+
+  st.classList.remove('slide','bad-shake');
+  if(anim){
+    void st.offsetWidth;
+    st.classList.add(badNow?'bad-shake':'slide');
+  }
+
+  numEl.textContent=k==='999'?'🎉 999 END':(badNow?'☠ '+k+' BAD END':k);
+  document.getElementById('p-txt').innerHTML=_fmt(n.text);
+  if(k==='999')_boom();else document.getElementById('cf-box').innerHTML='';
+  const b=document.getElementById('p-btns');b.innerHTML='';
+  if(k==='999'||badNow||!n.choices.length){
+    const r=document.createElement('button');r.className='ch-btn';r.textContent=badNow?'☠ やり直す（000へ）':'↻ Restart';r.onclick=()=>_go('000',true);b.appendChild(r);
+  }else{
+    n.choices.forEach(c=>{const x=document.createElement('button');x.className='ch-btn';x.textContent=c.label||('→ '+c.to);x.onclick=()=>_go(c.to,true);b.appendChild(x);});
+  }
+}
+document.getElementById('m-btn').addEventListener('click',function(){
+  const d=document.body.classList.toggle('dark');
+  this.textContent=d?'☀️':'🌙';
+});
+(function(){const f=document.getElementById('_0x9f2a');if(f)f.textContent=atob(f.getAttribute('data-sig'));_go('000',false);})();
+<\/script>
+</body>
+</html>`;
+
+    const blob = new Blob([exportHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'my_gamebook_0to9.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  let roboTimer = null;
+  function showRobo(msg) {
+    const toast = document.getElementById('robo-toast');
+    document.getElementById('robo-text').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(roboTimer);
+    roboTimer = setTimeout(() => toast.classList.remove('show'), 5200);
+  }
+
+  document.getElementById('btn-close-robo').addEventListener('click', () => {
+    document.getElementById('robo-toast').classList.remove('show');
+  });
+
+  document.getElementById('btn-save-proj').addEventListener('click', () => {
+    localStorage.setItem('0to9_mobile_draft', JSON.stringify(cards));
+    showRobo(I18N[lang].savedMsg);
+  });
+
+  document.getElementById('btn-load-proj').addEventListener('click', () => {
+    const raw = localStorage.getItem('0to9_mobile_draft');
+    if (!raw) {
+      showRobo(I18N[lang].noSavedMsg);
+      return;
+    }
+    cards = JSON.parse(raw);
+    clearCheckFocus();
+    renderBoard();
+    showRobo(I18N[lang].loadedMsg);
+  });
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  applyThemeState();
+  applyI18n();
+})();
+</script>
+</body>
+</html>
