@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+====================================================================================================================
+かんたんゲームブック作成ツール ゼロtoナイン for モバイル | EASY GAMEBOOK MAKER 0 ≫ 9 for mobile
+Copyright (c) 2026 みぽん (OMIGRU-CIE / Melting GaaMee)
+
+【ご利用にあたって（制作者より） / Terms of Use (From the Creator)】
+1. カスタマイズについて / Customization
+ご自身の執筆や制作のしやすさに合わせて、コードを自由に改変・調整して使っていただけます。
+改造・改変される際は、制作者名「みぽん」およびサークル名「OMIGRU-CIE / Melting GaaMee」の表記は
+なるべく消さずに残してください（ご自身の署名やクレジットとの併記はOKです）。
+You are free to modify and customize this code to suit your writing and creation style.
+When modifying or customizing, please keep the creator name "みぽん" and circle name
+"OMIGRU-CIE / Melting GaaMee" whenever possible (co-crediting your own name/signature is OK).
+
+2. 再配布・転売について / Redistribution & Resale
+本ツール（および改変したツール本体ファイル）の再配布、転売、第三者への共有・譲渡はご遠慮ください。
+Redistribution, resale, or sharing/transferring this tool (or modified tool files) to third parties is prohibited.
+
+3. 制作された作品について / Created Works
+本ツールで作った・整えたゲームブック作品の公開や配布、販売は自由です。ぜひご自身の作品としてお楽しみください。
+You are free to publish, distribute, and sell gamebook works created or edited with this tool.
+====================================================================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Gamebook - 0to9</title>
+<style>
+  :root{--bg:#151519;--surface:#1e1e24;--text:#f2f2f7;--accent:#d4d4dc;--r:#e03131;--b:#1971c2;}
+  body.dark{--bg:#151519;--surface:#1e1e24;--text:#f2f2f7;--accent:#d4d4dc;--r:#ff6b6b;--b:#4dabf7;}
+  body{margin:0;padding:20px;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;display:flex;justify-content:center;min-height:100vh;transition:background .35s,color .35s;}
+  .r{color:var(--r);font-weight:700;}.b{color:var(--b);font-weight:700;}.u{text-decoration:underline;text-underline-offset:3px;}
+  .mq{display:inline-block;max-width:100%;overflow:hidden;vertical-align:bottom;white-space:nowrap;}
+  .mq>span{display:inline-block;padding-left:100%;animation:mqS 6.5s linear infinite;}
+  @keyframes mqS{0%{transform:translateX(0%);}100%{transform:translateX(-200%);}}
+  .blk{display:inline-block;animation:blkP 1.05s steps(2,start) infinite;}
+  @keyframes blkP{0%,100%{opacity:1;}50%{opacity:.18;}}
+  .book{position:relative;overflow:hidden;width:100%;max-width:480px;background:var(--surface);color:var(--text);border:2px solid transparent;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;flex-direction:column;gap:16px;transition:background .35s,color .35s,border-color .35s,box-shadow .35s;}
+  .book.is-bad,body.dark .book.is-bad{background:#171215;color:#d8ced5;border-color:#8b2635;box-shadow:0 16px 40px rgba(0,0,0,0.65);}
+  .book.is-bad .txt{background:rgba(255,255,255,0.04);color:#cfc4cc;border-radius:14px;padding:12px 14px;}
+  .book-meta{border-bottom:1px solid rgba(128,128,128,0.22);padding-bottom:12px;z-index:2;}
+  .book-title{margin:0;font-size:1.18rem;line-height:1.4;font-weight:800;}
+  .book-author{margin-top:4px;font-size:0.78rem;opacity:0.72;font-weight:600;}
+  .top-row{display:flex;justify-content:space-between;align-items:center;z-index:2;}
+  .num{font-size:0.8rem;font-weight:800;opacity:0.75;padding:3px 9px;border-radius:999px;}
+  .num.is-bad{background:#4a151e;color:#ff9aa8;opacity:1;letter-spacing:0.05em;}
+  .mode-btn{border:1px solid rgba(128,128,128,0.35);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font-size:0.8rem;cursor:pointer;}
+  .stage{display:flex;flex-direction:column;gap:14px;z-index:2;}
+  @keyframes pageSlide{0%{opacity:0;transform:translateX(18px);}100%{opacity:1;transform:translateX(0);}}
+  .stage.slide{animation:pageSlide .26s ease-out;}
+  @keyframes badShake{0%,100%{transform:translateX(0);}20%{transform:translateX(-5px);}40%{transform:translateX(5px);}60%{transform:translateX(-3px);}80%{transform:translateX(3px);}}
+  .stage.bad-shake{animation:badShake .4s ease-in-out;}
+  .txt{font-size:1rem;line-height:1.85;min-height:130px;}
+  .btns{display:flex;flex-direction:column;gap:10px;}
+  button.ch-btn{padding:14px 16px;border-radius:14px;border:1.5px solid var(--accent);background:transparent;color:inherit;font-family:inherit;font-size:0.92rem;font-weight:700;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s;}
+  button.ch-btn:active{background:var(--accent);color:var(--bg);}
+  .book.is-bad button.ch-btn{border-color:#8b2635;background:rgba(139,38,53,0.18);color:#f0e6ec;}
+  .book.is-bad button.ch-btn:active{background:#8b2635;color:#fff;}
+  .cf-box{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:10;}
+  .cf{position:absolute;top:-12px;border-radius:2px;animation:cfDown linear forwards;}
+  @keyframes cfDown{0%{transform:translateY(-10px) rotate(0deg);opacity:.95;}100%{transform:translateY(380px) rotate(320deg);opacity:0;}}
+  #_0x9f2a{margin-top:auto;padding-top:16px;font-size:0.68rem;opacity:0.5;text-align:center;z-index:2;}
+</style>
+</head>
+<body class="dark">
+<div class="book" id="book-box">
+  <div class="cf-box" id="cf-box"></div>
+  
+  <div class="top-row">
+    <div class="num" id="p-num">000</div>
+    <button type="button" class="mode-btn" id="m-btn">☀️</button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="txt" id="p-txt"></div>
+    <div class="btns" id="p-btns"></div>
+  </div>
+  <footer id="_0x9f2a" data-sig="UG93ZXJlZCBieSAwdG85IEdhbWVib29rIE1ha2VyIC8gbWlwb24gKE9NSUdSVS1DSUUgLyBNZWx0aW5nIEdhYU1lZSk="></footer>
+</div>
+<script>
+const _D={"999":{"text":"おめでとう！\nあなたは無事に四コマ漫画を書き始めることができた！\nこれからはもっと気軽に描けるはずだ！\nそうだよね、ゾッピー！\n[blue]その通りッピ[/blue]","isBad":false,"choices":[]},"000":{"text":"職人の朝は早い。\nあなたは起き上がり、丁寧に布団を畳むと、ベッドからそっと降りた。","isBad":false,"choices":[{"label":"ダイニングへと向かう","to":"001"}]},"001":{"text":"あなたは慣れた手つきでお湯を沸かしながら、昨日、友人と話したことを思い出していた。\n｢**四コマ漫画**……か｣\n","isBad":false,"choices":[{"label":"紅茶を淹れる","to":"005"},{"label":"コーヒーを淹れる","to":"005"}]},"002":{"text":"そうだ！**起承転結**だ。\n友人はそう言っていた。\nしかし、起承転結の**起**とはなんだろう\n","isBad":false,"choices":[{"label":"起きること","to":"006"},{"label":"起立！礼！","to":"006"},{"label":"起死回生の一手だ！","to":"006"}]},"003":{"text":"我が家に猫はいない……そもそも吸うとは……？\nスマホで猫の動画を見て、再び考え直してみる。","isBad":false,"choices":[{"label":"考え直す","to":"005"}]},"004":{"text":"何かが違う気がする……。\nその言葉は長嶋という言葉に近かったような気がする。\nもう一度考えてみよう。","isBad":false,"choices":[{"label":"考え直す","to":"005"}]},"005":{"text":"温かいものを飲んでいると、それだけで朝の幸福感を感じる。\nさて、**四コマ漫画**だ。\n友人は、なんと言っていただろうか。","isBad":false,"choices":[{"label":"｢バーンってやってシャーって描いてガツッと気合い入れたらできるよ！｣","to":"004"},{"label":"｢起承転結を考えるんだよ｣","to":"002"},{"label":"｢猫を吸うことで全て解決｣","to":"003"}]},"006":{"text":"ふむふむ……なるほど\nそれでは**起承転結**の**承**とは？","isBad":false,"choices":[{"label":"それは継承の承だ！","to":"007"},{"label":"伝承に決まってるね","to":"007"},{"label":"了承の承かな","to":"007"}]},"007":{"text":"なんだかこんがらがってきたぞ……\nでは**起承転結**の**転**とは！","isBad":false,"choices":[{"label":"転校生に決まってる！","to":"008"},{"label":"転生だよ、転生","to":"008"},{"label":"言葉通り転ぶんだよ","to":"008"}]},"008":{"text":"これで最後だ！\n**起承転結**の**結**とは？！","isBad":false,"choices":[{"label":"結末ですね","to":"009"},{"label":"結果だと思う","to":"009"},{"label":"結ばれたがいいと思う","to":"009"}]},"009":{"text":"今までのこと、覚えているだろうか……\n私は何を選択した？","isBad":false,"choices":[{"label":"なんとなく思い出せる","to":"010"},{"label":"忘れた！","to":"011"}]},"010":{"text":"覚えていた！\n何かが……繋がってくるような気がする\n4つの言葉……展開……浮かんでくる絵！","isBad":false,"choices":[{"label":"鉛筆を手に取る","to":"999"}]},"011":{"text":"朝だからだろうか、記憶がモヤモヤとしている\nもう一度考え直しててみよう","isBad":false,"choices":[{"label":"なんだっけな……","to":"002"}]},"012":{"text":"","isBad":false,"choices":[]}};
+function _esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function _fmt(s){return _esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<span class="u">$1</span>').replace(/\[red\](.+?)\[\/red\]/g,'<span class="r">$1</span>').replace(/\[blue\](.+?)\[\/blue\]/g,'<span class="b">$1</span>').replace(/\[blk\](.+?)\[\/blk\]/g,'<span class="blk">$1</span>').replace(/\[mq\](.+?)\[\/mq\]/g,'<span class="mq"><span>$1</span></span>').replace(/\n/g,'<br>');}
+function _boom(){
+  const box=document.getElementById('cf-box');box.innerHTML='';
+  const cols=['#ff6b8b','#ffd43b','#69db7c','#74c0fc','#b197fc'];
+  for(let i=0;i<24;i++){
+    const el=document.createElement('i');el.className='cf';
+    el.style.left=(Math.random()*94)+'%';
+    el.style.width=(6+Math.random()*4)+'px';
+    el.style.height=(8+Math.random()*5)+'px';
+    el.style.background=cols[i%cols.length];
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    el.style.animationDuration=(1.5+Math.random()*1)+'s';
+    box.appendChild(el);
+  }
+}
+function _go(k,anim){
+  const n=_D[k];if(!n)return;
+  const book=document.getElementById('book-box');
+  const numEl=document.getElementById('p-num');
+  const st=document.getElementById('stage');
+  const badNow=k!=='999'&&Boolean(n.isBad);
+
+  book.classList.toggle('is-bad',badNow);
+  numEl.classList.toggle('is-bad',badNow);
+
+  st.classList.remove('slide','bad-shake');
+  if(anim){
+    void st.offsetWidth;
+    st.classList.add(badNow?'bad-shake':'slide');
+  }
+
+  numEl.textContent=k==='999'?'🎉 999 END':(badNow?'☠ '+k+' BAD END':k);
+  document.getElementById('p-txt').innerHTML=_fmt(n.text);
+  if(k==='999')_boom();else document.getElementById('cf-box').innerHTML='';
+  const b=document.getElementById('p-btns');b.innerHTML='';
+  if(k==='999'||badNow||!n.choices.length){
+    const r=document.createElement('button');r.className='ch-btn';r.textContent=badNow?'☠ やり直す（000へ）':'↻ Restart';r.onclick=()=>_go('000',true);b.appendChild(r);
+  }else{
+    n.choices.forEach(c=>{const x=document.createElement('button');x.className='ch-btn';x.textContent=c.label||('→ '+c.to);x.onclick=()=>_go(c.to,true);b.appendChild(x);});
+  }
+}
+document.getElementById('m-btn').addEventListener('click',function(){
+  const d=document.body.classList.toggle('dark');
+  this.textContent=d?'☀️':'🌙';
+});
+(function(){const f=document.getElementById('_0x9f2a');if(f)f.textContent=atob(f.getAttribute('data-sig'));_go('000',false);})();
+</script>
+</body>
+</html>
